@@ -102,7 +102,7 @@ button.fb{font:inherit;font-size:14px}
 <p class="note">Answer two questions and the guide fills in the limits below. It is a fixed set of rules written in advance. It uses no AI or model, and it does not know your disease or target.</p>
 <fieldset><legend>1. What should the molecule be like?</legend>
 <label class="r"><input type="radio" name="wzq" value="oral" checked> Something that could be taken by mouth<small>Applies the Lipinski limits and a polar-surface-area limit.</small></label>
-<label class="r"><input type="radio" name="wzq" value="cns"> Something that has to act in the brain<small>Applies strict size, lipophilicity, polarity and donor limits for CNS drugs.</small></label>
+<label class="r"><input type="radio" name="wzq" value="cns"> Something that has to act in the brain<small>Applies size, lipophilicity, polarity and donor limits taken from CNS drug design. It does not predict whether a molecule enters the brain.</small></label>
 <label class="r"><input type="radio" name="wzq" value="frag"> A small fragment to build on<small>Applies the “rule of three” for fragment hits.</small></label>
 <label class="r"><input type="radio" name="wzq" value="none"> No limits<small>Clears every property limit.</small></label></fieldset>
 <p style="margin:8px 0"><label>2. Must it contain a particular group? <select id="wzs"><option value="">No requirement</option></select></label></p>
@@ -234,7 +234,7 @@ oral:{t:'Something that could be taken by mouth',lim:{mw:500,lp:5,hd:5,ha:10,tp:
 ['TPSA ≤ 140 Å²: with 10 or fewer rotatable bonds, compounds meeting both had a high probability of good oral bioavailability in the rat. This page does not filter rotatable bonds.','Veber et al., J Med Chem 2002, 45, 2615–2623','10.1021/jm020017n']]},
 cns:{t:'Something that has to act in the brain',lim:{mw:360,lp:3,tp:90,hd:0},src:[
 ['MW ≤ 360, ClogP ≤ 3, TPSA ≤ 90 Å² and HBD ≤ 0.5 (so no donors) are the hard cut-offs the authors give at the most desirable end of their CNS MPO ranges. The paper also uses ClogD, pKa and a lower TPSA limit of 40 Å², which this page does not apply.','Wager et al., ACS Chem Neurosci 2010, 1, 435–449','10.1021/cn100008c']],
-extra:'These limits are strict. The authors score molecules on a sliding scale instead of a hard cut-off, and many marketed CNS drugs lie outside some of them.'},
+extra:'These limits are strict. The authors score molecules on a sliding scale instead of a hard cut-off, and many marketed CNS drugs lie outside some of them. Passing does not show that a molecule enters the brain: ionisation, efflux transporters and measured permeability are not considered.'},
 frag:{t:'A small fragment to build on',lim:{mw:300,lp:3,hd:3,ha:3},src:[
 ['MW ≤ 300, cLogP ≤ 3, H-bond donors ≤ 3, H-bond acceptors ≤ 3: the “rule of three”, which fragment hits were found to obey on average.','Congreve et al., Drug Discov Today 2003, 8, 876–877','10.1016/s1359-6446(03)02831-9']]},
 none:{t:'No limits',lim:{},src:[]}};
@@ -242,7 +242,7 @@ function wzFill(){var k=(document.querySelector('input[name="wzq"]:checked')||{}
 FL.forEach(function(f){$('f_'+f[0]).value=w.lim[f[0]]!=null?w.lim[f[0]]:''});$('fq').value=i===''?'':PRE[+i][1];applyFilters();
 var h='<p><b>'+esc(w.t)+'.</b>'+(S.mols.length?' '+S.view.length+' of the '+S.mols.length+' loaded molecules match.':'')+(i===''?'':' Must contain: '+esc(PRE[+i][0])+'.')+'</p>';
 if(w.src.length){h+='<ul>'+w.src.map(function(r){return '<li>'+esc(r[0])+' <a href="https://doi.org/'+r[2]+'" target="_blank" rel="noopener">'+esc(r[1])+'</a></li>'}).join('')+'</ul>'}
-if(w.extra)h+='<p class="note">'+esc(w.extra)+'</p>';
+if(w.extra)h+='<p class="note">'+esc(w.extra)+'</p>';if(w.src.length)h+='<p class="note">These limits are empirical guides applied to calculated values. Passing them does not show absorption, activity or safety, and a molecule outside them is not automatically unsuitable.</p>';
 h+='<p class="note">These limits are rules of thumb taken from the papers above, not requirements, and many approved drugs fall outside them. LogP and TPSA here are computed by RDKit (Crippen LogP, TPSA), which can differ from the calculated values used in the papers. You can change any limit by hand below.</p>';
 $('wzr').innerHTML=h}
 function buildFilters(){if($('flt').dataset.b)return;$('flt').dataset.b=1;
