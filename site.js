@@ -282,6 +282,7 @@
     }
     function open() { paint(); p.hidden = false; b.hidden = true; $('mlfb-m').focus(); }
     function close() { p.hidden = true; b.hidden = false; b.focus(); }
+    paint(); setInterval(function () { if (p.hidden) paint(); }, 1500);
     b.onclick = open; $('mlfb-c').onclick = close;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) close(); });
     $('mlfb-g').onclick = function () {
