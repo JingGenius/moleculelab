@@ -253,9 +253,9 @@
   })();
 })();
 
-/* Feedback box (bottom right). Sends only when the visitor presses Send: the message, the optional contact address, the page name and the interface language go through FormSubmit (formsubmit.co) to the project mailbox. */
+/* Feedback box (bottom right). Sends only when the visitor presses Send: the message, the optional contact address, the page name and the interface language go through Web3Forms (web3forms.com) to the project mailbox. */
 (function () {
-  var EP = 'https://formsubmit.co/ajax/moleculelab.contact@gmail.com', MAIL = 'moleculelab.contact@gmail.com';
+  var EP = 'https://api.web3forms.com/submit', KEY = '4190ac0a-9450-40f4-ab41-9a8850429659', MAIL = 'moleculelab.contact@gmail.com';
   function zh() { return /^zh/i.test(document.documentElement.lang || ''); }
   function T(a, b) { return zh() ? b : a; }
   function init() {
@@ -275,7 +275,7 @@
     function paint() {
       b.textContent = T('Feedback', '反馈'); b.setAttribute('aria-label', T('Send feedback', '发送反馈'));
       $('mlfb-t').textContent = T('Send feedback', '发送反馈');
-      $('mlfb-n').textContent = T('Tell us what is wrong or missing. Pressing Send emails your message, the page name and your language setting to the project mailbox through formsubmit.co. Please do not include personal or confidential information.', '告诉我们哪里有问题或缺什么。点“发送”后，你的留言、页面名称和语言设置会通过 formsubmit.co 发到项目邮箱。请不要写个人或保密信息。');
+      $('mlfb-n').textContent = T('Tell us what is wrong or missing. Pressing Send emails your message, the page name and your language setting to the project mailbox through web3forms.com. Please do not include personal or confidential information.', '告诉我们哪里有问题或缺什么。点“发送”后，你的留言、页面名称和语言设置会通过 web3forms.com 发到项目邮箱。请不要写个人或保密信息。');
       $('mlfb-m').placeholder = T('Your message', '你的留言'); $('mlfb-m').setAttribute('aria-label', T('Your message', '你的留言'));
       $('mlfb-e').placeholder = T('Your email (optional, only if you want a reply)', '你的邮箱（可不填，想要回复才填）'); $('mlfb-e').setAttribute('aria-label', T('Your email (optional)', '你的邮箱（可不填）'));
       $('mlfb-c').textContent = T('Close', '关闭'); $('mlfb-g').textContent = T('Send', '发送');
@@ -295,7 +295,7 @@
       g.disabled = true; s.textContent = T('Sending…', '正在发送…');
       var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 20000);
       fetch(EP, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctl.signal,
-        body: JSON.stringify({ message: m, email: em || '(not given)', page: location.pathname.split('/').pop() || 'index.html', language: zh() ? 'zh' : 'en', _subject: 'MoleculeLab feedback', _template: 'table', _captcha: 'false' }) })
+        body: JSON.stringify(Object.assign({ access_key: KEY, subject: 'MoleculeLab feedback', from_name: 'MoleculeLab feedback box', message: m, page: location.pathname.split('/').pop() || 'index.html', language: zh() ? 'zh' : 'en' }, em ? { email: em } : {})) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('send'); }); })
         .then(function () { try { localStorage.setItem('ml-fb-t', String(Date.now())); } catch (e) {} $('mlfb-m').value = ''; s.textContent = T('Thank you, your message was sent.', '谢谢，留言已发送。'); })
         .catch(function () { s.textContent = T('Could not send. You can email us at ' + MAIL + ' instead.', '发送失败。你也可以直接发邮件到 ' + MAIL + '。'); })
