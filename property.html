@@ -55,15 +55,15 @@ button.fb{font:inherit;font-size:14px}
 .zm{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}.zb{width:46px;height:36px;border:0;background:var(--panel);color:var(--ink);font:inherit;font-size:24px;line-height:1;cursor:pointer;padding:0}.zb+.zb{border-left:1px solid var(--line)}.zb:hover{background:var(--line)}
 .tl td,.tl th{text-align:left!important}
 .ov{position:fixed;inset:0;background:rgba(10,18,28,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}.ov[hidden]{display:none}
-.dg{background:var(--panel);color:var(--ink);border-radius:14px;padding:16px;width:min(780px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dg{background:var(--panel);color:var(--ink);border-radius:14px;padding:16px;width:min(980px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .dg .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
-#edt{width:100%;height:min(440px,58vh);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#edt{width:100%;height:min(560px,68vh);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .x2{border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;line-height:1}
 @media (max-width:760px){header{padding:12px 16px;flex-wrap:wrap;gap:8px 12px}header nav{order:3;flex:0 0 100%;flex-wrap:wrap}main{padding:20px 14px 50px}}
 details.card>summary{cursor:pointer;list-style:revert}details.card[open]>summary{margin-bottom:8px}
 .bkp{margin:8px 0 0}.bkp button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
 #totop{position:fixed;right:16px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:none;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.2)}#totop.on{display:block}
-#edt{touch-action:none}#ov{touch-action:pan-x pan-y}
+#edt,#ov{touch-action:pan-x pan-y}#ov{touch-action:pan-x pan-y}
 .sv-on{opacity:.55;background:#e5e7eb!important;color:#4b5563!important;border-color:#cbd5e1!important}</style>
 </head>
 <body>
@@ -73,7 +73,7 @@ details.card>summary{cursor:pointer;list-style:revert}details.card[open]>summary
 <p class="bkp"><button type="button" id="bkb">← Back</button></p>
 <div id="msg"></div><div id="hint" class="note"></div><div id="out"></div>
 </main>
-<div class="ov" id="ov" hidden><div class="dg"><div class="row"><b id="dt"></b><button type="button" class="x2" id="dx" aria-label="Close">×</button></div><div id="edt"></div><p class="note" id="dn"></p><div class="row"><span class="zm" role="group" aria-label="Zoom the drawing"><button type="button" class="zb" id="zo" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="zb" id="zi" aria-label="Zoom in" title="Zoom in">+</button></span><button type="button" class="sm o" id="dc"></button><button type="button" class="sm" id="ds"></button></div></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt" hidden><div class="dg"><div class="row"><b id="dt"></b><button type="button" class="x2" id="dx" aria-label="Close">×</button></div><div id="edt"></div><p class="note" id="dn"></p><div class="row"><label class="note" style="display:flex;align-items:center;gap:6px;margin:0"><span id="kzl">Zoom</span> <input type="range" id="kz" min="0.5" max="3" step="0.1" value="1" style="width:110px"></label><span class="note" id="pnl" style="flex:1 1 180px;margin:0"></span><button type="button" class="sm o" id="dc"></button><button type="button" class="sm" id="ds"></button></div></div></div>
 <script src="vendor/rdkit/RDKit_minimal.js"></script>
 <script>
 var NCBI_EMAIL='moleculelab.contact@gmail.com';/* NCBI asks API users to identify themselves: put the site owner’s contact email here */
@@ -305,18 +305,8 @@ if(r.ERROR)throw new Error(r.ERROR);
 if(ids.length){var u=await J(EU+'esummary.fcgi?db=pubmed&retmode=json&id='+ids.join(',')+'&'+TOOL);items=ids.map(function(id){return u.result&&u.result[id]?Object.assign({uid:id},u.result[id]):null}).filter(function(x){return x&&x.source})}
 LT.res={count:+r.count||0,items:items}}catch(e){LT.err=e.message;LT.res=null}LT.busy=0;if(view==='entry'&&pid===p.id)drawLit()}
 /* ---- page wiring ---- */
-var OCLSRC='vendor/openchemlib/openchemlib-full.js',oclP=null,edt=null;
 function dtx(){return lang==='zh'?{t:'绘制结构',s:'搜索这个结构',c:'清除',l:'正在加载编辑器…',f:'编辑器加载失败。请检查网络后重试。',e:'请先画出一个结构。',d:'画结构'}:{t:'Draw a structure',s:'Search this structure',c:'Clear',l:'Loading editor…',f:'The editor failed to load. Check your connection and try again.',e:'Draw a structure first.',d:'Draw'}}
-function loadOCL(){if(window.OCL)return Promise.resolve();if(!oclP)oclP=new Promise(function(ok,no){var s=document.createElement('script');s.src=OCLSRC;s.onload=ok;s.onerror=function(){oclP=null;no(new Error('load'))};document.head.appendChild(s)});return oclP}
-var edS=1.4;function mkEdt(mol){$('edt').innerHTML='';edt=OCL.StructureEditor.createSVGEditor('edt',edS);if(mol){try{edt.setMolFile(mol)}catch(e){}}}
-(function(){var el=document.getElementById('ov'),d0=0,s0=1;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
-el.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=dist(e.touches);s0=1;e.stopPropagation();e.preventDefault()}},{capture:true,passive:false});
-el.addEventListener('touchmove',function(e){if(d0&&e.touches.length===2){e.stopPropagation();e.preventDefault();s0=dist(e.touches)/d0}},{capture:true,passive:false});
-el.addEventListener('touchend',function(e){if(d0){e.stopPropagation();if(e.touches.length<2){var k=Math.max(0.8,Math.min(3.5,edS*s0));d0=0;if(Math.abs(k-edS)>0.05){var m=null;try{m=edt.getMolFile()}catch(x){}edS=k;mkEdt(m)}}}},{capture:true,passive:false})})();
-async function openDraw(){var t=dtx();$('ov').hidden=false;$('dt').textContent=t.t;$('ds').textContent=t.s;$('dc').textContent=t.c;$('dn').textContent=t.l;try{await loadOCL();mkEdt();$('dn').textContent=''}catch(e){$('dn').textContent=t.f}}
-function drawGo(){var t=dtx(),smi='';try{var m=edt.getMolecule();if(m.getAllAtoms()>0)smi=m.toSmiles()}catch(e){}if(!smi){$('dn').textContent=t.e;return}$('ov').hidden=true;DRAWCB(smi)}
 function DRAWCB(smi){$('q').value=smi;go(smi,'smiles')}
-$('dr').onclick=openDraw;$('dx').onclick=function(){$('ov').hidden=true};$('dc').onclick=function(){if(window.OCL)mkEdt()};$('ds').onclick=drawGo;
 function hint(k,q,ty){var h=$('hint');if(!h)return;if(ty!=='auto'){h.innerHTML='';return}var t=L[lang],nm={name:t.ty[1],formula:t.ty[2],smiles:t.ty[3]};
 h.innerHTML=t.idAs.replace('{k}','<b>'+nm[k]+'</b>')+' '+t.retry+' '+['name','formula','smiles'].filter(function(x){return x!==k}).map(function(a){return '<button class="chip" data-as="'+a+'">'+nm[a]+'</button>'}).join(' ')}
 function navPaint(a){var z=lang==='zh',N=[['explorer.html','Molecular Exploration','分子探索'],['property.html','Molecular Properties','分子性质'],['reaction.html','Reactions &amp; Synthesis','反应与合成'],['design.html','Molecular Screening','分子筛选'],['functional.html','Functional Molecules','功能分子'],['library.html','My Molecules','我的分子库']];
@@ -347,8 +337,8 @@ render();
 </script>
 <script>(function(){var b=document.getElementById('bkb');if(b)b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}})()</script>
 <button type="button" id="totop" aria-label="Back to top" title="Back to top">↑</button><script>(function(){var b=document.getElementById('totop');window.addEventListener('scroll',function(){b.className=window.scrollY>600?'on':''},{passive:true});b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})}})()</script>
-<script>(function(){function z(d){if(!window.OCL||typeof edt==='undefined'||!edt)return;var m=null;try{m=edt.getMolFile()}catch(x){}edS=Math.max(0.8,Math.min(3.5,edS*d));mkEdt(m)}var a=document.getElementById('zo'),b=document.getElementById('zi');if(a)a.onclick=function(){z(1/1.25)};if(b)b.onclick=function(){z(1.25)}})()</script>
 <script>(function(){var b=document.getElementById('bkb');if(!b)return;var p=b.parentNode;function f(){var h=[].some.call(document.querySelectorAll('button'),function(e){return e!==b&&e.offsetParent!==null&&/^\u2190/.test(e.textContent.trim())});p.style.display=h?'none':''}new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()})()</script>
 <script src="site.js"></script>
+<script src="draw.js"></script>
 </body>
 </html>

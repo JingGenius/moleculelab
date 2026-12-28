@@ -13,7 +13,7 @@ Files in <target-folder> that are not part of the build (.git, etc.) are kept.
 import os, re, shutil, sys
 
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['index.html', 'explorer.html', 'property.html', 'reaction.html',
+PAGES = ['index.html', 'explorer.html', 'property.html', 'reaction.html', 'draw.js',
          'library.html', 'about.html', 'terms.html']
 VENDOR = ['ketcher', 'rdkit', 'openchemlib', '3dmol']
 
