@@ -1,0 +1,157 @@
+{
+ "aqsoldb_rows": 9982,
+ "removed": {
+  "unparsable": 2,
+  "multi_component": 1098,
+  "charged": 630,
+  "no_carbon": 86,
+  "other_element": 36
+ },
+ "kept_before_dedupe": 8130,
+ "duplicates_merged": 282,
+ "conflicts_dropped": 20,
+ "clean_molecules": 7828,
+ "split": {
+  "train": 6241,
+  "valid": 799,
+  "test": 788
+ },
+ "ring_scaffolds_shared_train_test": 0,
+ "test": {
+  "RF": {
+   "rmse": 0.98,
+   "rmse_ci": [
+    0.9,
+    1.05
+   ],
+   "mae": 0.72,
+   "mae_ci": [
+    0.68,
+    0.77
+   ],
+   "r2": 0.82,
+   "r2_ci": [
+    0.79,
+    0.85
+   ]
+  },
+  "Ridge": {
+   "rmse": 1.52,
+   "rmse_ci": [
+    1.25,
+    1.89
+   ],
+   "mae": 1.04,
+   "mae_ci": [
+    0.97,
+    1.12
+   ],
+   "r2": 0.56,
+   "r2_ci": [
+    0.31,
+    0.7
+   ]
+  },
+  "ESOL": {
+   "rmse": 1.55,
+   "rmse_ci": [
+    1.26,
+    1.93
+   ],
+   "mae": 1.05,
+   "mae_ci": [
+    0.98,
+    1.14
+   ],
+   "r2": 0.54,
+   "r2_ci": [
+    0.28,
+    0.69
+   ]
+  },
+  "CrippenLogP": {
+   "rmse": 1.55,
+   "rmse_ci": [
+    1.39,
+    1.75
+   ],
+   "mae": 1.17,
+   "mae_ci": [
+    1.1,
+    1.24
+   ],
+   "r2": 0.54,
+   "r2_ci": [
+    0.41,
+    0.63
+   ]
+  }
+ },
+ "validation_rmse_rf": 1.042,
+ "ad_bins": [
+  {
+   "lo": 0,
+   "hi": 0.4,
+   "n": 209,
+   "rmse": 1.08,
+   "within1": 0.69
+  },
+  {
+   "lo": 0.4,
+   "hi": 0.5,
+   "n": 181,
+   "rmse": 0.99,
+   "within1": 0.76
+  },
+  {
+   "lo": 0.5,
+   "hi": 0.6,
+   "n": 210,
+   "rmse": 0.91,
+   "within1": 0.77
+  },
+  {
+   "lo": 0.6,
+   "hi": 0.7,
+   "n": 81,
+   "rmse": 0.77,
+   "within1": 0.78
+  },
+  {
+   "lo": 0.7,
+   "hi": 0.8,
+   "n": 46,
+   "rmse": 0.83,
+   "within1": 0.72
+  },
+  {
+   "lo": 0.8,
+   "hi": 1.0,
+   "n": 61,
+   "rmse": 1.14,
+   "within1": 0.72
+  }
+ ],
+ "within1_all": 0.74,
+ "huuskonen": {
+  "n_test_file": 257,
+  "n_in_clean": 239,
+  "rf_rmse": 0.57,
+  "esol_rmse": 0.98,
+  "train_n": 6817
+ },
+ "np_like": {
+  "glycoside-like": {
+   "n": 16,
+   "rmse": 0.81
+  },
+  "flavonoid-like": {
+   "n": 0,
+   "rmse": null
+  },
+  "steroid/terpenoid-like": {
+   "n": 50,
+   "rmse": 0.6
+  }
+ }
+}
