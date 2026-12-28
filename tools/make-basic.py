@@ -39,6 +39,11 @@ def main():
     assert js.count("ed = sessionStorage.getItem('ml-ed'); } catch (e) {}") == 1
     js = js.replace("ed = sessionStorage.getItem('ml-ed'); } catch (e) {}",
                     "sessionStorage.setItem('ml-ed', 'public'); ed = 'public'; } catch (e) {}")
+    # the Basic site has its own Web3Forms key, so the mailbox shows which site a message came from
+    FULL_KEY = '4190ac0a-9450-40f4-ab41-9a8850429659'
+    BASIC_KEY = '85ff8d27-5ec9-4075-bcf3-0b63e864d2a2'
+    assert js.count(FULL_KEY) == 1 and js.count("subject: 'MoleculeLab feedback'") == 1
+    js = js.replace(FULL_KEY, BASIC_KEY).replace("subject: 'MoleculeLab feedback'", "subject: 'MoleculeLab Basic feedback'")
     open(os.path.join(dst, 'site.js'), 'w', encoding='utf-8', newline='\n').write(js)
     print('Built basic edition in', dst)
 
