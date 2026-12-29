@@ -32,11 +32,18 @@ def slim_about(h):
     out = []
     for line in h.split('\n'):
         if line.startswith('<li>') and any(k in line for k in DROP_LI):
+            # keep the closing tags (</ul></div>) that a last list item may carry
+            tail = line[line.rfind('</li>') + 5:]
+            if tail and out:
+                out[-1] += tail
             continue
         if line.startswith('<tr><td>') and not any(re.sub('<[^>]+>', '', line[8:].split('</td>')[0]).startswith(k) for k in KEEP_ROWS):
             continue
         out.append(line)
     h = '\n'.join(out)
+    # the page must stay well formed: an unclosed block hides the Chinese text
+    for t in ('div', 'ul', 'table', 'tbody'):
+        assert len(re.findall('<' + t + r'\b', h)) == h.count('</' + t + '>'), 'unbalanced <' + t + '> in Basic About'
     # the databases that only the left-out pages use
     for a, b in [('PubChem, PubMed, Open Targets, ChEMBL', 'PubChem and PubMed'),
                  ('PubChem、PubMed、Open Targets、ChEMBL', 'PubChem 和 PubMed')]:
