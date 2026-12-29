@@ -1,10 +1,10 @@
-# CLAUDE.md — MoleculeLab AI 项目说明（给 Claude Code 看）
+# CLAUDE.md — MoleculeLab 项目说明（给 Claude Code 看）
 
 本文件会在每次会话开始时被读取。请先读完再动手。仓库是**公开**的：不要写入密码、密钥、个人隐私或未公开的商业信息。
 
 ## 项目是什么
 
-MoleculeLab AI：一个运行在浏览器里的分子研究工作台，纯网页，没有后端。通过 GitHub Pages 发布：https://jinggenius.github.io/moleculelab-ai/
+MoleculeLab：一个运行在浏览器里的分子研究工作台，纯网页，没有后端。通过 GitHub Pages 发布：https://jinggenius.github.io/moleculelab/
 每次推送到 `main`，网站 1 到 2 分钟内自动更新。
 
 ## 用户与沟通
@@ -93,6 +93,6 @@ MoleculeLab AI：一个运行在浏览器里的分子研究工作台，纯网页
 
 ## 改动范围规则（用户 2026-12-28 确定）
 
-- 用户说“加”“改”网页内容时，默认只改完整版（本仓库 moleculelab-ai）。
+- 用户说“加”“改”网页内容时，默认只改完整版（本仓库 moleculelab）。
 - 只有用户明确说改 Basic，或改动的是前三个功能页（explorer、property、reaction）时，才用 `python3 tools/make-basic.py <basic 仓库路径>` 同步到 Basic 仓库（moleculelab-basic，用于 LinkedIn）。
 - 涉及新增“模型预测”类功能时，同步到 Basic 之前先问用户：这类内容她想留在完整版里。

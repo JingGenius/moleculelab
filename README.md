@@ -1,11 +1,11 @@
-# MoleculeLab AI
+# MoleculeLab
 
 AI-assisted molecular research workspace (prototype, Phase 1: Molecular Explorer).
 一个运行在浏览器里的分子研究工作台（原型，第一阶段：分子探索器）。
 
-**网站 Live site:** https://jinggenius.github.io/moleculelab-ai/
+**网站 Live site:** https://jinggenius.github.io/moleculelab/
 
-**公开分享链接（只露出三个基础工具，英文）Public edition:** https://jinggenius.github.io/moleculelab-ai/index.html?edition=public （只对当前浏览器标签页有效；`?edition=full` 可关闭。网站和源代码本身仍是公开的，这个链接只是隐藏了入口。）
+**公开分享链接（只露出三个基础工具，英文）Public edition:** https://jinggenius.github.io/moleculelab/index.html?edition=public （只对当前浏览器标签页有效；`?edition=full` 可关闭。网站和源代码本身仍是公开的，这个链接只是隐藏了入口。）
 
 ## 现在能做什么
 

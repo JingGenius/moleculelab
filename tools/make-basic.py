@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the basic-only edition of MoleculeLab AI from this repository.
+"""Build the basic-only edition of MoleculeLab from this repository.
 
 Usage:  python tools/make-basic.py <target-folder>
 
