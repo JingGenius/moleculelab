@@ -1,3 +1,7 @@
 # Local-only reference material (textbooks): never commit
 reference-books/
 *.pdf
+
+# Python caches
+__pycache__/
+*.pyc
