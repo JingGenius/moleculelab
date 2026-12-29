@@ -58,16 +58,10 @@ def main():
         if os.path.isdir(t):
             shutil.rmtree(t)
         shutil.copytree(os.path.join(SRC, 'vendor', v), t)
-    shutil.copy2(os.path.join(SRC, 'LICENCES.md'), os.path.join(dst, 'LICENCES.md'))
     # solubility model files used by Molecular Properties
     os.makedirs(os.path.join(dst, 'models'), exist_ok=True)
     for m in ('solubility-model.json', 'solubility-ad.json'):
         shutil.copy2(os.path.join(SRC, 'models', m), os.path.join(dst, 'models', m))
-    # Basic uses the same solubility card as the full site
-    p = open(os.path.join(dst, 'property.html'), encoding='utf-8').read()
-    o = 'function solCard(){return isPubEd()?solCardOld():solCardRF()}'
-    assert p.count(o) == 1
-    open(os.path.join(dst, 'property.html'), 'w', encoding='utf-8', newline='\n').write(p.replace(o, 'function solCard(){return solCardRF()}'))
     a = open(os.path.join(dst, 'about.html'), encoding='utf-8').read()
     open(os.path.join(dst, 'about.html'), 'w', encoding='utf-8', newline='\n').write(slim_about(a))
     js = open(os.path.join(SRC, 'site.js'), encoding='utf-8').read()
