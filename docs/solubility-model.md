@@ -46,4 +46,4 @@ Validation plus test molecules: glycoside-like n=16, RMSE 0.81; steroid/terpenoi
 50 test molecules: the browser (RDKit MinimalLib 2025.03.3 bundled with the site) and Python agree to a maximum difference of 0.00012 logS; nearest-neighbour similarity is identical.
 
 ## Not done
-Lipophilicity (LogD) model: the AstraZeneca/ChEMBL data could not be fetched from the work environment, and its CC BY-SA 3.0 licence has not been judged against this repository's terms. Basic edition unchanged.
+Lipophilicity (LogD) model: not built, and dropped by decision on 2026-12-29. The AstraZeneca/ChEMBL data could not be fetched from the work environment, and its CC BY-SA 3.0 licence was not judged against this repository's terms. The property page keeps only the aqueous solubility model. Basic edition unchanged.
