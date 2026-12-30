@@ -5,7 +5,7 @@ AI-assisted molecular research workspace (prototype, Phase 1: Molecular Explorer
 
 **网站 Live site:** https://jinggenius.github.io/moleculelab/
 
-**公开分享链接（只露出三个基础工具，英文）Public edition:** https://jinggenius.github.io/moleculelab/index.html?edition=public （只对当前浏览器标签页有效；`?edition=full` 可关闭。网站和源代码本身仍是公开的，这个链接只是隐藏了入口。）
+**基础版 Basic edition（只含三个基础工具，英文，单独的公开仓库）:** https://molecule-lab-jing.github.io/moleculelab-basic/ （源代码：https://github.com/Molecule-Lab-Jing/moleculelab-basic ）
 
 ## 现在能做什么
 
