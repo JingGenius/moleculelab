@@ -44,7 +44,7 @@ AI-assisted molecular research workspace (prototype, Phase 1: Molecular Explorer
 | `CONTRIBUTING.md` | 协作说明：怎么修改、怎么更新网站 |
 | `DATA-CHECKS.md` | 数据核查记录：每项核查的来源、日期、结果和局限，以及尚未核查的清单 |
 | `vendor/ketcher/` | Ketcher 3.21.0（Apache-2.0）的发布文件，未修改，许可证全文在同目录 `LICENSE` |
-| `vendor/rdkit/`、`vendor/openchemlib/`、`vendor/3dmol/` | RDKit MinimalLib 2025.3.3、OpenChemLib 8.16.0、3Dmol.js 2.0.1（均为 BSD-3-Clause，许可证文件随附，未修改）。自己托管，页面不依赖外部 CDN，以便中国大陆访问 |
+| `vendor/rdkit/`、`vendor/3dmol/` | RDKit MinimalLib 2025.3.3、3Dmol.js 2.0.1（均为 BSD-3-Clause，许可证文件随附，未修改）。自己托管，页面不依赖外部 CDN，以便中国大陆访问 |
 | `site.js` | 各页共用的脚本：基础 / 专业模式和新手引导 |
 | `WAITING-LIST.md` | 等待清单：需要许可、数据库、教材原文或律师意见才能做的事项 |
 | `LICENCES.md` | 许可核查清单：软件库与数据来源的许可、已查清与待核实项、商业化前建议顺序 |
@@ -63,7 +63,7 @@ AI-assisted molecular research workspace (prototype, Phase 1: Molecular Explorer
 
 ## 数据来源与第三方工具
 
-PubChem、PubMed（NCBI）、RDKit、3Dmol.js、OpenChemLib、Ketcher（EPAM，Apache-2.0）；教材概述参照 Klein《Organic Chemistry》第 3 版的章节和页码，文字为本项目自行改写。设计页另用 Open Targets（数据 CC0 1.0）和 ChEMBL（数据 CC BY-SA 3.0，需署名并相同方式共享），于 2026-12-14 查对过官方页面；其余来源的条款和署名要求请以官方页面为准，对外正式使用前需要逐项核对。
+PubChem、PubMed（NCBI）、RDKit、3Dmol.js、Ketcher（EPAM，Apache-2.0）；教材概述参照 Klein《Organic Chemistry》第 3 版的章节和页码，文字为本项目自行改写。设计页另用 Open Targets（数据 CC0 1.0）和 ChEMBL（数据 CC BY-SA 3.0，需署名并相同方式共享），于 2026-12-14 查对过官方页面；其余来源的条款和署名要求请以官方页面为准，对外正式使用前需要逐项核对。
 
 ## 许可证
 

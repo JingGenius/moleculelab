@@ -33,7 +33,7 @@ MoleculeLab：一个运行在浏览器里的分子研究工作台，纯网页，
 
 ## 技术约定
 
-- RDKit MinimalLib（`@rdkit/rdkit@2025.3.3-1.0.0`，自托管于 `vendor/rdkit/`，不依赖外部 CDN，以便中国大陆访问）做本地计算；3Dmol.js（自托管于 `vendor/3dmol/`）显示 3D；探索页的“画结构”用 Ketcher 3.21.0（Apache-2.0，放在 `vendor/ketcher/`，iframe 嵌入，点击时才加载）；属性页和反应页仍用 OpenChemLib 编辑器（自托管于 `vendor/openchemlib/`），缩放用 −/+ 按钮。
+- RDKit MinimalLib（`@rdkit/rdkit@2025.3.3-1.0.0`，自托管于 `vendor/rdkit/`，不依赖外部 CDN，以便中国大陆访问）做本地计算；3Dmol.js（自托管于 `vendor/3dmol/`）显示 3D；探索页的“画结构”用 Ketcher 3.21.0（Apache-2.0，放在 `vendor/ketcher/`，iframe 嵌入，点击时才加载）；属性页和反应页也用同一个 Ketcher（原来的 OpenChemLib 编辑器已于 2026-12-29 从仓库删除，没有页面再引用）。
 - 数据来源：PubChem PUG REST 与 PUG View，NCBI E-utilities（PubMed）。遵守请求频率：PubChem ≤5 次/秒；NCBI ≤3 次/秒，请求带 `tool` 参数。
 - 分子库存在浏览器 `localStorage`（键 `ml-library`），语言偏好键 `ml-lang`。
 - 中文界面现状：首页、分子探索、分子性质、反应与合成四页已有中文（`ZH_UI=true`，语言选择存在 `localStorage['ml-lang']`）；分子筛选、功能分子、我的分子库、关于、条款五页仍是英文（`ZH_UI=false`），这几页新增内容只写英文。
@@ -74,7 +74,7 @@ MoleculeLab：一个运行在浏览器里的分子研究工作台，纯网页，
 - 许可（2026-12-14 查对官方页面）：ChEMBL 数据为 CC BY-SA 3.0（需署名、相同方式共享）；Open Targets 平台数据为 CC0 1.0，其整合的各来源各有各的许可。网站不存储 ChEMBL 数据，只在浏览器里实时查询。仍未核对：PubChem 各来源记录的许可、3Dmol.js、OpenChemLib 的许可。
 - NCBI_EMAIL 已填入项目专用邮箱（property、reaction、design 页），它会出现在公开网页源码里；不要换成个人日常邮箱。
 - 许可：项目有商业化意图，不采用开源许可证，保留所有权利（About 页和 README 已写明）。仓库是否改私有待定：免费 GitHub 账号的私有仓库不能发布 Pages，需付费计划或换托管；网站代码对访问者始终可见。仓库目前 0 fork、0 star。商业化前需重新核对各数据源和第三方库的许可，并评估教材概述的衍生风险。
-- 绘图编辑器：探索页的 Ketcher 待用户实测；属性页和反应页的 OpenChemLib 编辑器计划统一为 Ketcher。Ketcher 内置化学引擎 Indigo 的许可尚未单独核对（见 LICENCES.md）。
+- 绘图编辑器：探索页的 Ketcher 待用户实测；属性页和反应页已统一为 Ketcher（OpenChemLib 已删除）。Ketcher 内置化学引擎 Indigo 的许可尚未单独核对（见 LICENCES.md）。
 - 数据核查记录在 `DATA-CHECKS.md`：新增或修改数据前后都要更新；其中“尚未核查”清单需要用户提供教材或论文。
 - PubMed 检索式相关性：反应页用标题优先，性质页分子专属检索已收紧；仍可能有不相关结果。
 - RDKit Crippen 方法论文的自动检索目前找不到。

@@ -15,7 +15,7 @@ import os, re, shutil, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ['index.html', 'explorer.html', 'property.html', 'reaction.html', 'draw.js',
          'library.html', 'about.html', 'terms.html']
-VENDOR = ['ketcher', 'rdkit', 'openchemlib', '3dmol']
+VENDOR = ['ketcher', 'rdkit', '3dmol']
 
 # Source rows kept in the Basic About page (the first cell must start with one of these words)
 KEEP_ROWS = ['PubChem', 'PubMed', 'RDKit', '3Dmol', 'Ketcher', 'AqSolDB', 'Klein']
