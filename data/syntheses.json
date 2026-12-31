@@ -1,0 +1,408 @@
+{
+ "version": 1,
+ "updated": "2026-12-31",
+ "status": "draft",
+ "note": {
+  "en": "Literature examples for reading, not recommended conditions and not predictions. Every condition is as reported in the cited source; \"not reported\" means the source does not give it.",
+  "zh": "文献例子，供阅读；不是推荐条件，也不是预测。每个条件均按所引来源报道；“未报告”表示来源没有给出。"
+ },
+ "molecules": [
+  {
+   "id": "lidocaine",
+   "names": [
+    "lidocaine",
+    "lignocaine"
+   ],
+   "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+   "routes": [
+    {
+     "id": "astra-1948",
+     "kind": "original",
+     "label": {
+      "en": "Original Astra route (patent, 1948)",
+      "zh": "原始 Astra 路线（1948 年专利）"
+     },
+     "summary": {
+      "en": "Two steps from 2,6-dimethylaniline: acylation with chloroacetyl chloride in glacial acetic acid, then substitution with diethylamine in benzene.",
+      "zh": "从 2,6-二甲基苯胺出发的两步：在冰醋酸中用氯乙酰氯酰化，再在苯中与二乙胺取代。"
+     },
+     "steps": [
+      {
+       "n": 1,
+       "type": {
+        "en": "N-acylation (amide formation)",
+        "zh": "N-酰化（生成酰胺）"
+       },
+       "reactants": [
+        {
+         "name": "2,6-dimethylaniline",
+         "smiles": "Cc1cccc(C)c1N"
+        },
+        {
+         "name": "chloroacetyl chloride",
+         "smiles": "ClCC(=O)Cl"
+        }
+       ],
+       "product": {
+        "name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+        "smiles": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "intermediate"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "1 mol 2,6-dimethylaniline (the scanned patent text prints \"2,8-xylidine\"); 1.1 mol chloroacetyl chloride added at one time; then 1000 mL half-saturated sodium acetate solution",
+         "zh": "1 mol 2,6-二甲基苯胺（专利扫描文字误印为“2,8-xylidine”）；1.1 mol 氯乙酰氯一次加入；随后加入 1000 mL 半饱和乙酸钠溶液"
+        },
+        "solvent": {
+         "en": "glacial acetic acid, 800 mL",
+         "zh": "冰醋酸，800 mL"
+        },
+        "temperature": {
+         "en": "cooled to 10 °C before the acid chloride is added",
+         "zh": "加入酰氯前先冷却到 10 °C"
+        },
+        "time": {
+         "en": "stirred briefly; shaken for 30 min after adding the sodium acetate",
+         "zh": "先短暂搅拌；加入乙酸钠后摇 30 分钟"
+        },
+        "workup": {
+         "en": "precipitate filtered off, washed with water, dried",
+         "zh": "沉淀过滤，水洗，干燥"
+        },
+        "yield": {
+         "en": "70–80% of theory (as printed)",
+         "zh": "理论量的 70–80%（按原文）"
+        }
+       },
+       "notes": {
+        "en": "Sodium acetate neutralises the acid so the amide precipitates.",
+        "zh": "乙酸钠中和酸，使酰胺沉淀。"
+       }
+      },
+      {
+       "n": 2,
+       "type": {
+        "en": "Nucleophilic substitution (SN2) by diethylamine",
+        "zh": "二乙胺的亲核取代（SN2）"
+       },
+       "reactants": [
+        {
+         "name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+         "smiles": "Cc1cccc(C)c1NC(=O)CCl"
+        },
+        {
+         "name": "diethylamine",
+         "smiles": "CCNCC"
+        }
+       ],
+       "product": {
+        "name": "lidocaine",
+        "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "product"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "1 mol of the chloroacetyl xylidide; 2.5–3 mol diethylamine",
+         "zh": "1 mol 氯乙酰基二甲苯胺；2.5–3 mol 二乙胺"
+        },
+        "solvent": {
+         "en": "dry benzene, 1000 mL",
+         "zh": "干燥苯，1000 mL"
+        },
+        "temperature": {
+         "en": "reflux (temperature not stated)",
+         "zh": "回流（未写具体温度）"
+        },
+        "time": {
+         "en": "4–5 h",
+         "zh": "4–5 小时"
+        },
+        "workup": {
+         "en": "diethylamine hydrochloride filtered off; benzene solution extracted twice with 3 N HCl; combined extracts made basic with about 30% NaOH; product taken into ether, dried over K2CO3, vacuum distilled",
+         "zh": "滤去二乙胺盐酸盐；苯溶液用 3 N 盐酸萃取两次；合并的酸液用约 30% NaOH 碱化；产物转入乙醚，K2CO3 干燥，减压蒸馏"
+        },
+        "yield": {
+         "en": "\"approaches the theoretical amount\"; melting point 68–69 °C; boiling point 180–182 °C at 4 mmHg (as printed)",
+         "zh": "“接近理论量”；熔点 68–69 °C；沸点 180–182 °C（4 mmHg）（按原文）"
+        }
+       },
+       "notes": {
+        "en": "Historical conditions: benzene is no longer used as a solvent because it is carcinogenic.",
+        "zh": "历史条件：苯有致癌性，现在不再作溶剂使用。"
+       }
+      }
+     ],
+     "sources": [
+      {
+       "type": "patent",
+       "cite": "N. M. Löfgren, B. J. Lundqvist, US Patent 2,441,498 A, \"Alkyl glycinanilides\", granted 11 May 1948 (filed 12 July 1944), Astra.",
+       "url": "https://patents.google.com/patent/US2441498A",
+       "retrieved": "2026-12-31",
+       "check": "Example 1; read through a text summary of the scanned patent page, two independent extractions agreed; to be checked against the patent page by the owner."
+      }
+     ]
+    },
+    {
+     "id": "des-2026",
+     "kind": "green",
+     "label": {
+      "en": "Green route in a deep eutectic solvent (2026)",
+      "zh": "低共熔溶剂中的绿色路线（2026）"
+     },
+     "summary": {
+      "en": "The same two steps in one pot in choline chloride:urea (1:2), at room temperature and then 50 °C.",
+      "zh": "同样的两步，在氯化胆碱:尿素（1:2）中一锅完成，先室温后 50 °C。"
+     },
+     "steps": [
+      {
+       "n": 1,
+       "type": {
+        "en": "N-acylation (amide formation)",
+        "zh": "N-酰化（生成酰胺）"
+       },
+       "reactants": [
+        {
+         "name": "2,6-dimethylaniline",
+         "smiles": "Cc1cccc(C)c1N"
+        },
+        {
+         "name": "chloroacetyl chloride",
+         "smiles": "ClCC(=O)Cl"
+        }
+       ],
+       "product": {
+        "name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+        "smiles": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "intermediate"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "2,6-dimethylaniline 1.0 equiv. (0.250 mL); chloroacetyl chloride 1.0 equiv. (0.161 mL), added dropwise over 2–3 min",
+         "zh": "2,6-二甲基苯胺 1.0 当量（0.250 mL）；氯乙酰氯 1.0 当量（0.161 mL），2–3 分钟内滴加"
+        },
+        "solvent": {
+         "en": "choline chloride:urea 1:2 deep eutectic solvent, 2.05 g",
+         "zh": "氯化胆碱:尿素 1:2 低共熔溶剂，2.05 g"
+        },
+        "temperature": {
+         "en": "25 °C",
+         "zh": "25 °C"
+        },
+        "time": {
+         "en": "20 min",
+         "zh": "20 分钟"
+        },
+        "workup": {
+         "en": "product precipitated by adding water (5 mL); vacuum filtered",
+         "zh": "加水（5 mL）使产物沉淀；抽滤"
+        },
+        "yield": {
+         "en": "92% isolated",
+         "zh": "分离产率 92%"
+        }
+       },
+       "notes": {
+        "en": "The paper gives 95% conversion in the text but 100% in Table 1, and its Table 1 footnote says 1 mmol although 0.250 mL of 2,6-dimethylaniline is about 2 mmol. Amounts are therefore shown as equivalents.",
+        "zh": "论文正文写转化率 95%，表 1 写 100%；表 1 脚注写 1 mmol，但 0.250 mL 2,6-二甲基苯胺约为 2 mmol。因此用量以当量表示。"
+       }
+      },
+      {
+       "n": 2,
+       "type": {
+        "en": "Nucleophilic substitution (SN2) by diethylamine",
+        "zh": "二乙胺的亲核取代（SN2）"
+       },
+       "reactants": [
+        {
+         "name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+         "smiles": "Cc1cccc(C)c1NC(=O)CCl"
+        },
+        {
+         "name": "diethylamine",
+         "smiles": "CCNCC"
+        }
+       ],
+       "product": {
+        "name": "lidocaine",
+        "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "product"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "diethylamine 1.5 equiv. (0.315 mL), added to the same mixture; it acts as nucleophile and as acid scavenger, no separate base",
+         "zh": "二乙胺 1.5 当量（0.315 mL），加入同一反应液；既是亲核试剂也是酸吸收剂，不另加碱"
+        },
+        "solvent": {
+         "en": "same deep eutectic solvent (one pot)",
+         "zh": "同一低共熔溶剂（一锅）"
+        },
+        "temperature": {
+         "en": "50 °C",
+         "zh": "50 °C"
+        },
+        "time": {
+         "en": "not reported",
+         "zh": "未报告"
+        },
+        "workup": {
+         "en": "quenched with water; extracted with ethyl acetate; acid–base wash (pH 4 with citric acid, then pH 10 with sodium bicarbonate); dried over Na2SO4. An alternative work-up extracts the product from the eutectic solvent into a menthol:decanoic acid solvent.",
+         "zh": "加水终止；乙酸乙酯萃取；酸碱洗涤（柠檬酸调 pH 4，再用碳酸氢钠调 pH 10）；Na2SO4 干燥。另一种后处理是把产物从低共熔溶剂萃取到薄荷醇:癸酸溶剂中。"
+        },
+        "yield": {
+         "en": "90% isolated, overall",
+         "zh": "总分离产率 90%"
+        }
+       },
+       "notes": {
+        "en": "Reaction time is not given for these conditions; progress was followed by TLC and GC-MS.",
+        "zh": "这组条件下未给反应时间；用 TLC 和 GC-MS 监测反应进程。"
+       }
+      }
+     ],
+     "sources": [
+      {
+       "type": "paper",
+       "cite": "A. Perri, L. C. Parrotta, S. Gencarelli, R. Sole, O. M. Dragostin, G. Guillena, M. L. Di Gioia, RSC Med. Chem. 2026, 17(3), 1474–1482, doi:10.1039/d5md00922g (CC BY-NC 3.0).",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915308",
+       "retrieved": "2026-12-31",
+       "check": "Read through a text summary of the open full text (PMC); to be checked against the paper by the owner."
+      }
+     ]
+    },
+    {
+     "id": "teaching-ku-2023",
+     "kind": "teaching",
+     "label": {
+      "en": "Teaching-laboratory version (University of Copenhagen handout)",
+      "zh": "教学实验版（哥本哈根大学讲义）"
+     },
+     "summary": {
+      "en": "The two steps as run in an undergraduate laboratory: acetic acid and sodium acetate, then diethylamine in toluene.",
+      "zh": "本科实验课里做的两步：冰醋酸加乙酸钠，再在甲苯中与二乙胺反应。"
+     },
+     "steps": [
+      {
+       "n": 1,
+       "type": {
+        "en": "N-acylation (amide formation)",
+        "zh": "N-酰化（生成酰胺）"
+       },
+       "reactants": [
+        {
+         "name": "2,6-dimethylaniline",
+         "smiles": "Cc1cccc(C)c1N"
+        },
+        {
+         "name": "chloroacetyl chloride",
+         "smiles": "ClCC(=O)Cl"
+        }
+       ],
+       "product": {
+        "name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+        "smiles": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "intermediate"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "2,6-dimethylaniline 4.84 g (40 mmol); chloroacetyl chloride 4.52 g (40 mmol), added over 0.5–1 min; solid sodium acetate 3.24 g (40 mmol)",
+         "zh": "2,6-二甲基苯胺 4.84 g（40 mmol）；氯乙酰氯 4.52 g（40 mmol），0.5–1 分钟内加入；固体乙酸钠 3.24 g（40 mmol）"
+        },
+        "solvent": {
+         "en": "glacial acetic acid (100%), 40 mL; about 125 mL hot water added later",
+         "zh": "冰醋酸（100%），40 mL；之后加约 125 mL 热水"
+        },
+        "temperature": {
+         "en": "heated to about 50 °C; later cooled on ice to below 5 °C",
+         "zh": "加热到约 50 °C；之后冰浴冷却到 5 °C 以下"
+        },
+        "time": {
+         "en": "10 min of stirring after adding the sodium acetate",
+         "zh": "加入乙酸钠后搅拌 10 分钟"
+        },
+        "workup": {
+         "en": "suction filtration; washed with 2 × 20 mL ice water; dried at 60 °C to constant weight",
+         "zh": "抽滤；用 2 × 20 mL 冰水洗；60 °C 干燥至恒重"
+        },
+        "yield": {
+         "en": "calculated by the student; no expected value stated",
+         "zh": "由学生自行计算；未给预期值"
+        }
+       },
+       "notes": {
+        "en": "The handout's safety notes are general (lab coat, goggles, fume hood). Chloroacetyl chloride is corrosive: check the safety data sheet.",
+        "zh": "讲义的安全提示是通用的（实验服、护目镜、通风橱）。氯乙酰氯有腐蚀性，使用前请查安全数据表。"
+       }
+      },
+      {
+       "n": 2,
+       "type": {
+        "en": "Nucleophilic substitution (SN2) by diethylamine",
+        "zh": "二乙胺的亲核取代（SN2）"
+       },
+       "reactants": [
+        {
+         "name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+         "smiles": "Cc1cccc(C)c1NC(=O)CCl"
+        },
+        {
+         "name": "diethylamine",
+         "smiles": "CCNCC"
+        }
+       ],
+       "product": {
+        "name": "lidocaine",
+        "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "product"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "at least 5 g of the amide from step 1; diethylamine, 10 mmol per mmol of amide",
+         "zh": "至少 5 g 第一步的酰胺；二乙胺，每 mmol 酰胺用 10 mmol"
+        },
+        "solvent": {
+         "en": "toluene, 150 mL",
+         "zh": "甲苯，150 mL"
+        },
+        "temperature": {
+         "en": "reflux",
+         "zh": "回流"
+        },
+        "time": {
+         "en": "until TLC shows the amide is used up (time not stated), then boiled 10 min more",
+         "zh": "回流到 TLC 显示酰胺用完（时间未写），再沸腾 10 分钟"
+        },
+        "workup": {
+         "en": "diethylammonium chloride filtered off; extracted with 4 × 25 mL 4 M HCl; made basic (pH > 10) with concentrated NaOH; extracted with 4 × 50 mL heptane; dried over K2CO3; concentrated to about half volume and refrigerated to crystallise",
+         "zh": "滤去二乙胺盐酸盐；用 4 × 25 mL 4 M 盐酸萃取；用浓 NaOH 碱化（pH > 10）；用 4 × 50 mL 庚烷萃取；K2CO3 干燥；浓缩到约一半体积后冷藏结晶"
+        },
+        "yield": {
+         "en": "70–80% (stated as the empirical yield); literature melting point 68–69 °C",
+         "zh": "70–80%（讲义称为经验产率）；文献熔点 68–69 °C"
+        }
+       },
+       "notes": {
+        "en": "This handout uses a much larger excess of diethylamine (10 equiv.) than the 1948 patent (2.5–3 equiv.).",
+        "zh": "这份讲义用的二乙胺过量很多（10 当量），而 1948 年专利只用 2.5–3 当量。"
+       }
+      }
+     ],
+     "sources": [
+      {
+       "type": "handout",
+       "cite": "University of Copenhagen, Department of Chemistry (Kemisk Institut), \"Ondt i huden - Syntese af Lidokain\", version 08-11-2023 (Danish). An earlier version of the same handout uses 20 mmol and 20 mL acetic acid, so the version date matters.",
+       "url": "https://www.ki.ku.dk/besoeg/studieretning/Ondt_i_huden_v08112023.pdf",
+       "retrieved": "2026-12-31",
+       "check": "Read through a text summary of the PDF; to be checked against the handout by the owner."
+      }
+     ]
+    }
+   ],
+   "furtherReading": [
+    {
+     "cite": "\"Multicomponent Synthesis of Lidocaine at Room Temperature\", J. Chem. Educ. 2022, doi:10.1021/acs.jchemed.2c00143, from the Vosburg group at Harvey Mudd College (not open access; conditions not read).",
+     "url": "https://doi.org/10.1021/acs.jchemed.2c00143"
+    }
+   ]
+  }
+ ]
+}
