@@ -138,7 +138,7 @@
        "cite": "N. M. Löfgren, B. J. Lundqvist, US Patent 2,441,498 A, \"Alkyl glycinanilides\", granted 11 May 1948 (filed 12 July 1944), Astra.",
        "url": "https://patents.google.com/patent/US2441498A",
        "retrieved": "2026-12-31",
-       "check": "Example 1; read through a text summary of the scanned patent page, two independent extractions agreed; to be checked against the patent page by the owner."
+       "check": "Example 1; read twice through text summaries of the scanned patent page (second pass 2026-12-31 agreed on all values; OCR is garbled in places); to be spot-checked against the patent page by the owner."
       }
      ]
     },
@@ -249,8 +249,8 @@
          "zh": "加水终止；乙酸乙酯萃取；酸碱洗涤（柠檬酸调 pH 4，再用碳酸氢钠调 pH 10）；Na2SO4 干燥。另一种后处理是把产物从低共熔溶剂萃取到薄荷醇:癸酸溶剂中。"
         },
         "yield": {
-         "en": "90% isolated, overall",
-         "zh": "总分离产率 90%"
+         "en": "90% overall (the paper calls it \"isolated yield\" in one section and a crude product in another)",
+         "zh": "总产率 90%（论文一处称“分离产率”，另一处写的是粗产物，口径不一致）"
         }
        },
        "notes": {
@@ -265,7 +265,7 @@
        "cite": "A. Perri, L. C. Parrotta, S. Gencarelli, R. Sole, O. M. Dragostin, G. Guillena, M. L. Di Gioia, RSC Med. Chem. 2026, 17(3), 1474–1482, doi:10.1039/d5md00922g (CC BY-NC 3.0).",
        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915308",
        "retrieved": "2026-12-31",
-       "check": "Read through a text summary of the open full text (PMC); to be checked against the paper by the owner."
+       "check": "Read twice through text summaries of the open full text (PMC). Second pass agreed on yields, temperatures, equivalents and work-up; the paper itself gives conflicting numbers (see notes). To be spot-checked by the owner."
       }
      ]
     },
@@ -392,7 +392,7 @@
        "cite": "University of Copenhagen, Department of Chemistry (Kemisk Institut), \"Ondt i huden - Syntese af Lidokain\", version 08-11-2023 (Danish). An earlier version of the same handout uses 20 mmol and 20 mL acetic acid, so the version date matters.",
        "url": "https://www.ki.ku.dk/besoeg/studieretning/Ondt_i_huden_v08112023.pdf",
        "retrieved": "2026-12-31",
-       "check": "Read through a text summary of the PDF; to be checked against the handout by the owner."
+       "check": "Read twice through text summaries of the PDF. Second pass agreed on all values except two details seen only in the first pass (at least 5 g of amide; 10 min extra boiling), which still need a look in the PDF. To be spot-checked by the owner."
       }
      ]
     }
