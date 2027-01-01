@@ -356,8 +356,8 @@
        },
        "conditions": {
         "reagents": {
-         "en": "at least 5 g of the amide from step 1; diethylamine, 10 mmol per mmol of amide",
-         "zh": "至少 5 g 第一步的酰胺；二乙胺，每 mmol 酰胺用 10 mmol"
+         "en": "the amide from step 1 (amount not confirmed); diethylamine, 10 mmol per mmol of amide",
+         "zh": "第一步的酰胺（用量未确认）；二乙胺，每 mmol 酰胺用 10 mmol"
         },
         "solvent": {
          "en": "toluene, 150 mL",
@@ -368,8 +368,8 @@
          "zh": "回流"
         },
         "time": {
-         "en": "until TLC shows the amide is used up (time not stated), then boiled 10 min more",
-         "zh": "回流到 TLC 显示酰胺用完（时间未写），再沸腾 10 分钟"
+         "en": "until TLC shows the amide is used up (time not stated)",
+         "zh": "回流到 TLC 显示酰胺用完（时间未写）"
         },
         "workup": {
          "en": "diethylammonium chloride filtered off; extracted with 4 × 25 mL 4 M HCl; made basic (pH > 10) with concentrated NaOH; extracted with 4 × 50 mL heptane; dried over K2CO3; concentrated to about half volume and refrigerated to crystallise",
@@ -392,7 +392,7 @@
        "cite": "University of Copenhagen, Department of Chemistry (Kemisk Institut), \"Ondt i huden - Syntese af Lidokain\", version 08-11-2023 (Danish). An earlier version of the same handout uses 20 mmol and 20 mL acetic acid, so the version date matters.",
        "url": "https://www.ki.ku.dk/besoeg/studieretning/Ondt_i_huden_v08112023.pdf",
        "retrieved": "2026-12-31",
-       "check": "Read twice through text summaries of the PDF. Second pass agreed on all values except two details seen only in the first pass (at least 5 g of amide; 10 min extra boiling), which still need a look in the PDF. On 2027-01-01 the PDF address redirected to the department front page (HTTP 302), so the handout could not be re-read; a search engine still lists a 2023-11-08 copy. These two details stay unconfirmed until someone opens the PDF. To be spot-checked by the owner."
+       "check": "Read twice through text summaries of the PDF. Second pass agreed on all values except two details seen only in the first pass (an amount of at least 5 g of amide; 10 min extra boiling). On 2027-01-01 the PDF address redirected to the department front page (HTTP 302), so the handout could not be re-read and the owner could not open it either; those two details were removed from the page because they cannot be confirmed. To be spot-checked by the owner."
       }
      ]
     }
