@@ -549,8 +549,8 @@
         }
        },
        "notes": {
-        "en": "Anhydrous hydrogen fluoride is extremely hazardous. Shown only as a literature example. The patent also describes a Fries rearrangement of phenyl acetate (Example 1).",
-        "zh": "无水氟化氢极其危险，这里仅作文献例子展示。专利还描述了乙酸苯酯的 Fries 重排（实施例 1）。"
+        "en": "Anhydrous hydrogen fluoride is extremely hazardous. Shown only as a literature example. Safety: its harmonised EU hazard classification lists it as fatal if swallowed, in contact with skin or if inhaled, and as causing severe skin burns and eye damage (INRS Fiche toxicologique FT 6, quoting CLP Regulation 1272/2008); the US CDC notes that skin contact can cause deep, slow-healing burns, and that even small splashes of high concentrations can be fatal (CDC chemical fact sheet, Hydrogen Fluoride). This page gives no handling procedure: read the safety data sheet and your institution's rules first. The patent also describes a Fries rearrangement of phenyl acetate (Example 1).",
+        "zh": "无水氟化氢极其危险，这里仅作文献例子展示。安全方面：欧盟统一危险分类把它列为吞入、接触皮肤或吸入都可致命，并会造成严重的皮肤灼伤和眼损伤（INRS 毒理学档案 FT 6，引用 CLP 法规 1272/2008）；美国疾控中心（CDC）的化学品说明指出，皮肤接触可造成深而难愈合的灼伤，高浓度的少量溅洒也可能致命（CDC 化学品说明：Hydrogen Fluoride）。本页不提供操作方法：先读安全数据表和所在单位的规定。专利还描述了乙酸苯酯的 Fries 重排（实施例 1）。"
        }
       },
       {
@@ -657,6 +657,20 @@
        "url": "https://patents.google.com/patent/US4524217",
        "retrieved": "2026-12-31",
        "check": "Examples 3, 4 and 9 read twice through text summaries; both passes agreed on all values and no garbled digits were found. A scanned-PDF check was not possible (no text layer). The name \"Hoechst-Celanese process\" comes from the MDPI Reactions 2023 introduction (no conditions taken from it). To be spot-checked by the owner."
+      },
+      {
+       "type": "safety",
+       "cite": "INRS, Fiche toxicologique FT 6, Acide fluorhydrique (harmonised CLP classification quoted: Danger, H300, H310, H314, H330)",
+       "url": "https://www.inrs.fr/dam/ficheTox/FicheFicheTox/FICHETOX_6-2.pdf",
+       "retrieved": "2027-01-01",
+       "check": "Only the classification line was read, in a web search result snippet; the fact sheet itself was not opened. Used for the safety note on step 1 only. PubChem GHS was tried first but the service answered busy twice."
+      },
+      {
+       "type": "safety",
+       "cite": "US CDC, Chemical fact sheet: Hydrogen Fluoride (skin contact effects)",
+       "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/hydrogen-fluoride.html",
+       "retrieved": "2027-01-01",
+       "check": "Read through a web search result snippet only; the page itself was not opened. Used for the safety note on step 1 only."
       }
      ]
     },
