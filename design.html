@@ -113,8 +113,8 @@ button.fb{font:inherit;font-size:14px}
 <div id="fres"></div></div>
 
 <div class="card" id="s4" hidden><h3>4. Compare your candidate with the known actives</h3>
-<div class="search"><span class="ib"><input id="cq" autocomplete="off" placeholder="Your molecule as SMILES"><button type="button" class="x" id="cqx" aria-label="Clear">×</button></span><select id="cl" style="height:44px"></select><button class="go" id="cgo" style="height:44px">Compare</button></div>
-<div id="cres"></div></div>
+<div class="search"><span class="ib"><input id="cq" autocomplete="off" placeholder="Your molecule as SMILES"><button type="button" class="x" id="cqx" aria-label="Clear">×</button></span><select id="cl" aria-label="Pick a molecule from your library" style="height:44px"></select><button class="go" id="cgo" style="height:44px">Compare</button></div>
+<div id="cres"></div><div id="cmpbox"></div></div>
 
 <div class="card" id="src"><h3>Sources and methods</h3><div id="srcb" class="note">Nothing has been loaded yet.</div><h3 style="margin-top:16px">Limits to keep in mind</h3><ul class="note" style="margin:6px 0 0 18px;padding:0"><li>Potencies from different papers use different assays, enzyme sources and conditions, so they are not strictly comparable. Always read the source paper.</li><li>Only the first 300 measurements in the chosen order are loaded, so this is a sample of what ChEMBL holds, not the complete set.</li><li>The infectious-disease targets are chosen by the site, not ranked by evidence. ChEMBL names records by organism and protein, so a virus can have several records (strains, or the whole polyprotein). Only the records listed here are offered.</li><li>A high disease–target score means strong evidence of association, not that the target is druggable or that a drug will work.</li><li>Properties and similarity are computed here from the structure; they are not measurements and do not predict activity.</li><li>Only exact IC50 or Ki values are used. Records reported as “&gt;” or “&lt;” are left out, so weakly active or inactive compounds are mostly missing.</li></ul></div>
 </main>
@@ -230,7 +230,7 @@ if(hid>0||sh){var early=rows.filter(function(r){return !(r.ph>=2)}).length;h+='<
 return h+'</details>'}
 /* ---- step 2: activities ---- */
 function props(smi){var m=RD.get_mol(smi);if(!m)return null;var d={};try{d=JSON.parse(m.get_descriptors())}catch(e){}dl(m);
-return {mw:d.amw,lp:d.CrippenClogP!=null?d.CrippenClogP:d.CrippenLogP,tp:d.tpsa,hd:d.NumHBD,ha:d.NumHBA}}
+return {mw:d.amw,lp:d.CrippenClogP!=null?d.CrippenClogP:d.CrippenLogP,tp:d.tpsa,hd:d.NumHBD,ha:d.NumHBA,rb:d.NumRotatableBonds}}
 async function loadActs(){var t=S.tg;if(!t)return;var seq=++S.seq,ty=$('at').value,v=parseFloat($('av').value),so=$('as').value;if(!(v>0))return say(Z('Enter a positive potency limit in nM.','请输入大于 0 的效力上限（nM）。'),1);
 try{await ready}catch(e){return say(Z('The chemistry engine (RDKit) could not be loaded. Check your connection and reload.','化学引擎（RDKit）无法加载。请检查网络并刷新页面。'),1)}
 say('');$('ares').innerHTML='<p class="note" id="prog">'+Z('Loading from ChEMBL…','正在从 ChEMBL 加载…')+'</p>';var raw=[],total=null;
@@ -240,10 +240,10 @@ catch(e){$('ares').innerHTML='<p class="note" style="color:var(--bad)">'+Z('Coul
 var by={},order=[];raw.forEach(function(a){if(!a.canonical_smiles||!a.molecule_chembl_id)return;var k=a.molecule_chembl_id;if(!by[k]){by[k]={id:k,name:a.molecule_pref_name,smi:a.canonical_smiles,best:a,n:0,mode:so};order.push(k)}by[k].n++;if(so==='standard_value'&&Number(a.standard_value)<Number(by[k].best.standard_value))by[k].best=a});
 var ms=[];order.forEach(function(k){var m=by[k],p=props(m.smi);if(p){m.p=p;ms.push(m)}});
 var noStr=raw.filter(function(a){return !a.canonical_smiles||!a.molecule_chembl_id}).length,unread=order.length-ms.length;
-S.mols=ms;S.fp={};S.total=total;S.got={type:ty,limit:v,sort:so,n:raw.length,molecules:ms.length,when:new Date().toISOString()};
+S.mols=ms;S.cmp=[];S.fp={};S.total=total;S.got={type:ty,limit:v,sort:so,n:raw.length,molecules:ms.length,when:new Date().toISOString()};
 $('ares').innerHTML='<p class="note">'+Z(ms.length+' distinct molecules from '+raw.length+' measurements ('+total+' matched in ChEMBL'+(total>raw.length?'; only the first '+raw.length+' in this order were loaded':'')+').'+((noStr||unread)?' Left out: '+noStr+' measurements with no structure record and '+unread+' molecules that RDKit could not read.':''),ms.length+' 个不同分子，来自 '+raw.length+' 条测量值（ChEMBL 中匹配 '+total+' 条'+(total>raw.length?'；按此排序只加载了前 '+raw.length+' 条':'')+'）。'+((noStr||unread)?' 已排除：'+noStr+' 条没有结构记录的测量值，以及 '+unread+' 个 RDKit 无法读取的分子。':''))+'</p>';
 if(!ms.length){$('s3').hidden=true;$('s4').hidden=true;return}
-$('s3').hidden=false;$('s4').hidden=false;buildFilters();applyFilters();loadVersions();fillLib()}
+$('s3').hidden=false;$('s4').hidden=false;buildFilters();applyFilters();loadVersions();fillLib();renderCmp()}
 /* ---- step 3: filters ---- */
 var WZ={
 oral:{t:'Something that could be taken by mouth',lim:{mw:500,lp:5,hd:5,ha:10,tp:140},src:[
@@ -298,7 +298,7 @@ return '<div class="card" style="margin:0;padding:12px"><div style="background:#
 +'<p class="note" style="margin:2px 0">'+esc(AT[b.assay_type]||Z('assay','实验'))+': '+esc(String(b.assay_description||'').slice(0,150))+'</p>'
 +'<p class="note" style="margin:2px 0">'+Z('Source: ','来源：')+esc(b.document_journal||'')+' '+esc(b.document_year||'')+' · '+doc+' · '+esc(b.assay_chembl_id||'')+'</p>'
 +'<p class="mono" style="margin:4px 0">MW '+fnum(m.p.mw,1)+' · LogP '+fnum(m.p.lp)+' · TPSA '+fnum(m.p.tp,1)+' · HBD '+m.p.hd+' · HBA '+m.p.ha+'</p>'
-+synHtml(m)+'<div class="ctr" style="margin-top:6px"><button class="sm'+(inLib(m.smi)?' sv-on':'')+'" data-save="'+i+'">'+(inLib(m.smi)?Z('Saved to library','已保存到分子库'):Z('Save to library','保存到分子库'))+'</button><button class="sm o" data-use="'+i+'">'+Z('Use as candidate','用作候选分子')+'</button><a class="chip" href="property.html?q='+q+'&t=smiles">'+Z('Properties','性质')+'</a><a class="chip" href="reaction.html?q='+q+'&t=smiles#retro">'+Z('Retrosynthesis ideas','逆合成思路')+'</a></div></div>'}
++synHtml(m)+'<div class="ctr" style="margin-top:6px"><button class="sm'+(inLib(m.smi)?' sv-on':'')+'" data-save="'+i+'">'+(inLib(m.smi)?Z('Saved to library','已保存到分子库'):Z('Save to library','保存到分子库'))+'</button><button class="sm o" data-use="'+i+'">'+Z('Use as candidate','用作候选分子')+'</button><button class="sm o" data-cmp="'+i+'">Add to comparison</button><a class="chip" href="property.html?q='+q+'&t=smiles">'+Z('Properties','性质')+'</a><a class="chip" href="reaction.html?q='+q+'&t=smiles#retro">'+Z('Retrosynthesis ideas','逆合成思路')+'</a></div></div>'}
 /* ---- library ---- */
 function getLib(){try{var a=JSON.parse(localStorage.getItem(LK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function inLib(s){return getLib().some(function(x){return x.smiles===s})}
@@ -312,6 +312,27 @@ note:'From ChEMBL '+m.id+': '+b.standard_type+' '+nm(b.standard_value)+' nM on '
 d:{mw:d.amw,em:d.exactmw,logp:d.CrippenClogP!=null?d.CrippenClogP:d.CrippenLogP,tpsa:d.tpsa,hbd:d.NumHBD,hba:d.NumHBA,rot:d.NumRotatableBonds,rings:d.NumRings,heavy:d.NumHeavyAtoms,fsp3:d.FractionCSP3,charge:null,rdkit:RD.version()},pc:{},groups:[],rec:[]});
 try{localStorage.setItem(LK,JSON.stringify(a));say(Z('Saved. Your library now has '+a.length+' molecules.','已保存。你的分子库现在有 '+a.length+' 个分子。'));toast(Z('Saved to your library','已保存到分子库'));markSaved(i);fillLib()}catch(e){say(Z('Could not save. Browser storage may be full or disabled.','无法保存。浏览器存储可能已满或被禁用。'),1)}}
 function fillLib(){var a=getLib();$('cl').innerHTML='<option value="">'+Z('From my library…','从我的分子库选择…')+'</option>'+a.map(function(x,i){return '<option value="'+i+'">'+esc(x.name||x.smiles)+'</option>'}).join('')}
+/* ---- hexagon radar and side-by-side comparison ---- */
+var RAX=[['MW','mw',500,0],['LogP','lp',5,2],['HBD','hd',5,0],['HBA','ha',10,0],['TPSA','tp',140,1],['Rot. bonds','rb',10,0]],RCOL=['#4f6bff','#0b8fa3','#d97706','#2f9e44','#8793a3'];
+function radar(ser){var W=420,H=380,cx=210,cy=190,R=125,N=6,i,k,h='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Hexagon radar of six calculated properties, each shown against its rule-of-five limit" style="max-width:100%">';
+function pt(a,f){var t=-Math.PI/2+a*2*Math.PI/N;return [cx+R*f*Math.cos(t),cy+R*f*Math.sin(t)]}
+function poly(f){var p=[];for(var a=0;a<N;a++){var q=pt(a,f);p.push(q[0].toFixed(1)+','+q[1].toFixed(1))}return p.join(' ')}
+[.5,1/1.5,1].forEach(function(f){h+='<polygon points="'+poly(f)+'" fill="none" style="stroke:var(--line)" stroke-width="1"/>'});
+for(i=0;i<N;i++){var e=pt(i,1);h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" style="stroke:var(--line)" stroke-width="1"/>'}
+h+='<polygon points="'+poly(1/1.5)+'" fill="none" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+for(i=0;i<N;i++){var l=pt(i,1.17),an=Math.abs(l[0]-cx)<8?'middle':(l[0]<cx?'end':'start');h+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+4).toFixed(1)+'" text-anchor="'+an+'" font-size="12.5" style="fill:var(--mute)">'+RAX[i][0]+'</text><text x="'+l[0].toFixed(1)+'" y="'+(l[1]+18).toFixed(1)+'" text-anchor="'+an+'" font-size="10.5" style="fill:var(--mute)">limit '+RAX[i][2]+'</text>'}
+ser.forEach(function(se,j){var c=se.color||RCOL[j%RCOL.length],p=[];for(i=0;i<N;i++){var v=se.p[RAX[i][1]];v=(v==null||!isFinite(v))?0:Math.max(0,v);var f=Math.min(v/RAX[i][2],1.5)/1.5,q=pt(i,f);p.push(q[0].toFixed(1)+','+q[1].toFixed(1))}
+h+='<polygon points="'+p.join(' ')+'" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2"'+(se.dash?' stroke-dasharray="2 3"':'')+'/>';p.forEach(function(x){var xy=x.split(',');h+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="3" fill="'+c+'"/>'})});
+return h+'</svg>'}
+function radarKey(ser){return '<div class="ctr" style="margin:4px 0 0">'+ser.map(function(se,j){return '<span class="note" style="margin:0 12px 0 0"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+(se.color||RCOL[j%RCOL.length])+';vertical-align:-1px"></span> '+esc(se.name)+'</span>'}).join('')+'<span class="note" style="margin:0"><span style="display:inline-block;width:16px;border-top:2px dashed var(--bad);vertical-align:3px"></span> rule-of-five limits</span></div>'}
+function lipV(p){var n=0;if(p.mw>500)n++;if(p.lp>5)n++;if(p.hd>5)n++;if(p.ha>10)n++;return n}
+function cmpTable(ser){return '<div style="overflow-x:auto"><table class="tl"><thead><tr><th>Molecule</th><th>MW</th><th>LogP</th><th>TPSA</th><th>HBD</th><th>HBA</th><th>Rot. bonds</th><th>Rule-of-five breaches</th></tr></thead><tbody>'+ser.map(function(se,j){var p=se.p;return '<tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+(se.color||RCOL[j%RCOL.length])+';vertical-align:-1px"></span> <b>'+esc(se.name)+'</b></td><td>'+fnum(p.mw,1)+'</td><td>'+fnum(p.lp)+'</td><td>'+fnum(p.tp,1)+'</td><td>'+fnum(p.hd,0)+'</td><td>'+fnum(p.ha,0)+'</td><td>'+fnum(p.rb,0)+'</td><td>'+(se.med?'&mdash;':lipV(p))+'</td></tr>'}).join('')+'</tbody></table></div>'}
+var CMPNOTE='<p class="note">Every value here is calculated by RDKit from the structure; none is measured. Each axis is drawn against its rule-of-five limit (the dashed hexagon): a shape inside it means the number is under the limit. The rule of five is an old rule of thumb for oral absorption. It does not say a molecule is a drug, is safe, or is active.</p>';
+S.cmp=[];
+function addCmp(name,smi,p){if(!p)return;if(S.cmp.some(function(x){return x.smi===smi}))return toast('Already in the comparison');if(S.cmp.length>=4)return toast('The comparison holds up to 4 molecules. Remove one first.');S.cmp.push({name:name,smi:smi,p:p});renderCmp();toast('Added to the comparison')}
+function renderCmp(){var el=$('cmpbox');if(!el)return;if(!S.cmp.length){el.innerHTML='<h3 style="margin-top:22px">Side-by-side comparison</h3><p class="note">Pick up to 4 molecules with &ldquo;Add to comparison&rdquo; on the cards in step 3, or add your own candidate below, to see their six properties on one hexagon and in one table.</p>';return}
+var ser=S.cmp.map(function(x,j){return {name:x.name,p:x.p,color:RCOL[j]}});
+el.innerHTML='<h3 style="margin-top:22px">Side-by-side comparison <span class="note" style="font-size:12.5px;margin:0 0 0 6px">calculated by RDKit</span></h3><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start"><div>'+radar(ser)+radarKey(ser)+'</div><div style="flex:1;min-width:320px">'+cmpTable(ser)+'<div class="ctr" style="margin-top:10px">'+S.cmp.map(function(x,j){return '<button class="sm o" data-cmprm="'+j+'">Remove '+esc(x.name)+'</button>'}).join('')+'<button class="sm o" data-cmpclear="1">Clear all</button></div></div></div>'+CMPNOTE}
 /* ---- step 4: compare ---- */
 function fpOf(smi){var m=RD.get_mol(smi),s=null;if(m){try{s=m.get_morgan_fp(JSON.stringify({radius:2,nBits:2048}))}catch(e){}dl(m)}return s}
 function tani(a,b){var i=0,u=0;for(var k=0;k<a.length;k++){var x=a[k]==='1',y=b[k]==='1';if(x&&y)i++;if(x||y)u++}return u?i/u:0}
@@ -319,7 +340,9 @@ function med(a){var s=a.filter(function(x){return x!=null&&isFinite(x)}).sort(fu
 function compare(){if(!S.mols.length)return;var q=$('cq').value.trim();if(!q)return;var m=RD.get_mol(q);if(!m){$('cres').innerHTML='<p class="note" style="color:var(--bad)">'+Z('That SMILES could not be parsed.','这个 SMILES 无法解析。')+'</p>';return}
 var can=m.get_smiles();dl(m);var cf=fpOf(can),cp=props(can);if(!cf||!cp)return;
 var sc=S.mols.map(function(x,i){if(!S.fp[x.id])S.fp[x.id]=fpOf(x.smi);return {m:x,s:S.fp[x.id]?tani(cf,S.fp[x.id]):0}}).sort(function(a,b){return b.s-a.s}).slice(0,10);
-var h='<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px"><div style="background:#fff;border-radius:8px">'+svgOf(can,220,150)+'</div><div><b>'+Z('Your candidate','你的候选分子')+'</b><p class="mono" style="margin:4px 0">'+esc(can)+'</p><p class="mono" style="margin:4px 0">MW '+fnum(cp.mw,1)+' · LogP '+fnum(cp.lp)+' · TPSA '+fnum(cp.tp,1)+' · HBD '+cp.hd+' · HBA '+cp.ha+'</p></div></div>';
+var h='<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px"><div style="background:#fff;border-radius:8px">'+svgOf(can,220,150)+'</div><div><b>'+Z('Your candidate','你的候选分子')+'</b><p class="mono" style="margin:4px 0">'+esc(can)+'</p><p class="mono" style="margin:4px 0">MW '+fnum(cp.mw,1)+' · LogP '+fnum(cp.lp)+' · TPSA '+fnum(cp.tp,1)+' · HBD '+cp.hd+' · HBA '+cp.ha+' · Rot. bonds '+fnum(cp.rb,0)+'</p><p style="margin:6px 0 0"><button class="sm o" data-cmpcand="1">Add candidate to comparison</button></p></div></div>';
+S.cand0={smi:can,p:cp};var mp={};RAX.forEach(function(a){mp[a[1]]=med(S.mols.map(function(x){return x.p[a[1]]}))});var rs=[{name:'Your candidate',p:cp,color:RCOL[0]},{name:'Median of the '+S.mols.length+' loaded actives',p:mp,color:RCOL[4],dash:1,med:1}];
+h+='<h3 style="margin-top:16px">Shape against the known actives</h3><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start"><div>'+radar(rs)+radarKey(rs)+'</div><div style="flex:1;min-width:320px">'+cmpTable(rs)+'</div></div>'+CMPNOTE;
 h+='<h3 style="margin-top:16px">'+Z('Most similar known actives','结构最相似的已知活性分子')+'</h3><p class="note">'+Z('These are the molecules from the list you loaded in step 2 whose structure is closest to your candidate, ranked by Tanimoto score (higher = more similar structure). Each row shows the measured activity that ChEMBL records for that molecule against this target, so you can see how active its closest relatives are. It does not predict the activity of your candidate.','这些是你在第 2 步加载的列表中结构与你的候选分子最接近的分子，按 Tanimoto 分数排序（越高表示结构越相似）。每一行显示 ChEMBL 记录的该分子对这个靶点的实测活性，让你看到它最接近的“亲戚”活性如何。它不能预测你的候选分子的活性。')+'</p><div style="overflow-x:auto"><table class="tl"><thead><tr><th>'+Z('Structure','结构')+'</th><th>ChEMBL</th><th>Tanimoto</th><th>'+Z('Measured','实测值')+'</th><th>'+Z('Source','来源')+'</th></tr></thead><tbody>'+sc.map(function(r){var b=r.m.best;return '<tr><td style="background:#fff">'+svgOf(r.m.smi,150,100)+'</td><td><a href="https://www.ebi.ac.uk/chembl/explore/compound/'+esc(r.m.id)+'" target="_blank" rel="noopener">'+esc(r.m.name||r.m.id)+'</a></td><td><b>'+r.s.toFixed(2)+'</b></td><td>'+esc(b.standard_type)+' '+nm(b.standard_value)+' nM</td><td class="note" style="margin:0">'+esc(b.document_journal||'')+' '+esc(b.document_year||'')+' · '+esc(b.document_chembl_id||'')+'</td></tr>'}).join('')+'</tbody></table></div>';
 h+='<p class="note">'+Z('Similarity: Morgan fingerprint (radius 2, 2048 bits), Tanimoto coefficient, computed locally by RDKit against the '+S.mols.length+' loaded molecules. A high value means similar structure, not similar activity, and a low value does not rule out activity.','相似度：Morgan 指纹（半径 2，2048 位），Tanimoto 系数，由 RDKit 在本地对已加载的 '+S.mols.length+' 个分子计算。高值表示结构相似，不表示活性相似；低值也不能排除有活性。')+'</p>';
 var rows=[[Z('MW','分子量'),'mw',1],['LogP','lp',2],['TPSA','tp',1],[Z('HBD','氢键供体'),'hd',0],[Z('HBA','氢键受体'),'ha',0]];
@@ -349,6 +372,10 @@ if(e.target.id==='fgo'){applyFilters();return}
 if(e.target.id==='frs'){$('fq').value='';FL.forEach(function(f){$('f_'+f[0]).value=''});applyFilters();return}
 if(e.target.id==='flp'){$('f_mw').value=500;$('f_lp').value=5;$('f_hd').value=5;$('f_ha').value=10;$('f_tp').value='';applyFilters();return}
 if((b=e.target.closest('[data-pg]'))){S.pg+=+b.dataset.pg;drawList();$('s3').scrollIntoView();return}
+if((b=e.target.closest('[data-cmp]'))){var mm=S.view[+b.dataset.cmp];addCmp(mm.name||mm.id,mm.smi,mm.p);return}
+if((b=e.target.closest('[data-cmprm]'))){S.cmp.splice(+b.dataset.cmprm,1);renderCmp();return}
+if(e.target.closest('[data-cmpclear]')){S.cmp=[];renderCmp();return}
+if(e.target.closest('[data-cmpcand]')){if(S.cand0)addCmp('Your candidate',S.cand0.smi,S.cand0.p);return}
 if((b=e.target.closest('[data-save]'))){saveMol(+b.dataset.save);return}
 if((b=e.target.closest('[data-use]'))){$('cq').value=S.view[+b.dataset.use].smi;$('s4').scrollIntoView({behavior:'smooth'});return}
 if(e.target.closest('[data-early]')){S.early=!S.early;$('drugs').innerHTML=drugHtml(true);return}
