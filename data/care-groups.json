@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "updated": "2027-01-01",
+ "status": "draft",
+ "note": {
+  "en": "Rule-based flags from fixed substructure patterns. They are flags for attention, not statements about toxicity or danger, and some patterns are broad and can match harmless groups.",
+  "zh": "根据固定子结构模式得到的规则判断。它们只是提醒注意，不是毒性或危险性的结论；有些模式比较宽，可能匹配到无害的基团。"
+ },
+ "attribution": {
+  "en": "Substructure patterns from the RDKit FilterCatalog (BSD-3-Clause, RDKit 2025.03.3). Brenk patterns are from Brenk et al., ChemMedChem 2008, 3, 435-444, doi:10.1002/cmdc.200700139. The one-line reasons are written for this site.",
+  "zh": "子结构模式来自 RDKit FilterCatalog（BSD-3-Clause，RDKit 2025.03.3）。Brenk 模式引自 Brenk 等，ChemMedChem 2008, 3, 435-444，doi:10.1002/cmdc.200700139。每条一句话的原因是为本站自己写的。"
+ },
+ "rules": [
+  {
+   "id": "acid-halide",
+   "name": {
+    "en": "Acid halide",
+    "zh": "酰卤"
+   },
+   "smarts": "C(=O)[Cl,Br,I,F]",
+   "rdkitName": "acid_halide",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Reacts vigorously with water and amines; corrosive and moisture-sensitive.",
+    "zh": "遇水和胺反应剧烈，有腐蚀性，怕潮。"
+   },
+   "broad": false
+  },
+  {
+   "id": "azide",
+   "name": {
+    "en": "Azide",
+    "zh": "叠氮"
+   },
+   "smarts": "N=[N+]=[N-]",
+   "rdkitName": "Azido_group",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Some organic azides can decompose explosively, so they need extra care.",
+    "zh": "部分有机叠氮可能爆炸性分解，需要格外小心。"
+   },
+   "broad": false
+  },
+  {
+   "id": "peroxide",
+   "name": {
+    "en": "Peroxide",
+    "zh": "过氧化物"
+   },
+   "smarts": "OO",
+   "rdkitName": "peroxide",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Can decompose violently and is a strong oxidiser.",
+    "zh": "可能剧烈分解，氧化性强。"
+   },
+   "broad": true
+  },
+  {
+   "id": "isocyanate",
+   "name": {
+    "en": "Isocyanate",
+    "zh": "异氰酸酯"
+   },
+   "smarts": "N=C=O",
+   "rdkitName": "isocyanate",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Reacts with water and amines; known to sensitise the airways.",
+    "zh": "与水和胺反应；可引起呼吸道致敏。"
+   },
+   "broad": false
+  },
+  {
+   "id": "three-ring",
+   "name": {
+    "en": "Three-membered heterocycle (epoxide, aziridine, thiirane)",
+    "zh": "三元杂环（环氧、氮丙啶、硫杂丙环）"
+   },
+   "smarts": "*1[O,S,N]*1",
+   "rdkitName": "Three-membered_heterocycle",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "The strained ring opens easily, so these can alkylate other molecules.",
+    "zh": "环张力大，容易开环，可能使其他分子烷基化。"
+   },
+   "broad": true
+  },
+  {
+   "id": "hydrazine",
+   "name": {
+    "en": "Hydrazine",
+    "zh": "肼"
+   },
+   "smarts": "N[NH2]",
+   "rdkitName": "hydrazine",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Reactive reducing group; hydrazines are often toxic.",
+    "zh": "有还原性，反应活泼，常有毒性。"
+   },
+   "broad": false
+  },
+  {
+   "id": "aldehyde",
+   "name": {
+    "en": "Aldehyde",
+    "zh": "醛"
+   },
+   "smarts": "[CH1](=O)",
+   "rdkitName": "aldehyde",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Reactive carbonyl that can react with amines and proteins; often oxidises in air.",
+    "zh": "羰基活泼，可与胺和蛋白质反应，容易被空气氧化。"
+   },
+   "broad": false
+  },
+  {
+   "id": "michael",
+   "name": {
+    "en": "Michael acceptor (C=C next to C=O or C=S)",
+    "zh": "Michael 受体（C=C 紧邻 C=O 或 C=S）"
+   },
+   "smarts": "C=!@CC=[O,S]",
+   "rdkitName": "Michael_acceptor_1",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Electron-poor double bond that can react with thiols.",
+    "zh": "缺电子的双键，可与巯基反应。"
+   },
+   "broad": false
+  },
+  {
+   "id": "nitro",
+   "name": {
+    "en": "Nitro group",
+    "zh": "硝基"
+   },
+   "smarts": "[N+](=O)[O-]",
+   "rdkitName": "nitro_group",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Oxidising group; aromatic nitro compounds are often flagged for attention.",
+    "zh": "有氧化性；芳香硝基化合物常被列为需要关注的结构。"
+   },
+   "broad": true
+  },
+  {
+   "id": "thiol",
+   "name": {
+    "en": "Thiol",
+    "zh": "巯基"
+   },
+   "smarts": "[SH]",
+   "rdkitName": "thiol_2",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Strong smell, oxidises in air and binds metals.",
+    "zh": "气味强烈，易被空气氧化，能与金属结合。"
+   },
+   "broad": false
+  },
+  {
+   "id": "alkyl-halide",
+   "name": {
+    "en": "Alkyl halide (Cl, Br, I on sp3 carbon)",
+    "zh": "卤代烷（sp3 碳上的 Cl、Br、I）"
+   },
+   "smarts": "[CX4][Cl,Br,I]",
+   "rdkitName": "alkyl_halide",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Can act as an alkylating agent; some are irritants.",
+    "zh": "可作烷基化试剂；有些有刺激性。"
+   },
+   "broad": false
+  },
+  {
+   "id": "acyl-cyanide",
+   "name": {
+    "en": "Acyl cyanide",
+    "zh": "酰基氰"
+   },
+   "smarts": "N#CC(=O)",
+   "rdkitName": "acyl_cyanide",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Very reactive acylating agent that can release cyanide.",
+    "zh": "酰化能力很强，可能释放氰化物。"
+   },
+   "broad": false
+  },
+  {
+   "id": "acyl-hydrazine",
+   "name": {
+    "en": "Acyl hydrazine",
+    "zh": "酰肼"
+   },
+   "smarts": "C(=O)N[NH2]",
+   "rdkitName": "acyl_hydrazine",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "The hydrazide group can be reactive or unstable.",
+    "zh": "酰肼基团可能反应活泼或不稳定。"
+   },
+   "broad": false
+  },
+  {
+   "id": "n-halo",
+   "name": {
+    "en": "N-halo compound",
+    "zh": "N-卤代化合物"
+   },
+   "smarts": "[NX3,NX4][F,Cl,Br,I]",
+   "rdkitName": "N-halo",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Nitrogen-halogen bonds are oxidising and may be unstable.",
+    "zh": "氮卤键有氧化性，可能不稳定。"
+   },
+   "broad": false
+  },
+  {
+   "id": "sulfonate-ester",
+   "name": {
+    "en": "Sulfonate ester",
+    "zh": "磺酸酯"
+   },
+   "smarts": "[C,c]S(=O)(=O)O[C,c]",
+   "rdkitName": "Sulfonic_acid_1",
+   "set": "Brenk 2008",
+   "reason": {
+    "en": "Sulfonate esters can act as alkylating agents.",
+    "zh": "磺酸酯可作烷基化试剂。"
+   },
+   "broad": false
+  },
+  {
+   "id": "anhydride",
+   "name": {
+    "en": "Acid anhydride",
+    "zh": "酸酐"
+   },
+   "smarts": "C(=O)OC(=O)",
+   "rdkitName": "Acid_anhydrides",
+   "set": "ZINC (docking.org) via RDKit",
+   "reason": {
+    "en": "Acylating agent that reacts with water and amines; corrosive.",
+    "zh": "酰化试剂，遇水和胺反应，有腐蚀性。"
+   },
+   "broad": false
+  },
+  {
+   "id": "polyphosphate",
+   "name": {
+    "en": "Di- or triphosphate",
+    "zh": "二磷酸或三磷酸"
+   },
+   "smarts": "P(=O)([OH])OP(=O)[OH]",
+   "rdkitName": "Diand_Triphosphates",
+   "set": "ZINC (docking.org) via RDKit",
+   "reason": {
+    "en": "The phosphate anhydride bond is reactive, which matters for stability.",
+    "zh": "磷酸酐键活泼，影响稳定性。"
+   },
+   "broad": false
+  }
+ ]
+}
