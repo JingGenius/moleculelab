@@ -403,6 +403,349 @@
      "url": "https://doi.org/10.1021/acs.jchemed.2c00143"
     }
    ]
+  },
+  {
+   "id": "paracetamol",
+   "names": [
+    "paracetamol",
+    "acetaminophen",
+    "N-(4-hydroxyphenyl)acetamide",
+    "4-acetamidophenol"
+   ],
+   "smiles": "CC(=O)Nc1ccc(O)cc1",
+   "routes": [
+    {
+     "id": "teaching-uwaterloo",
+     "kind": "teaching",
+     "label": {
+      "en": "Teaching laboratory (University of Waterloo handout)",
+      "zh": "教学实验版（滑铁卢大学讲义）"
+     },
+     "summary": {
+      "en": "One step in water: acetylation of 4-aminophenol with acetic anhydride, then recrystallisation from water.",
+      "zh": "一步：在水中用乙酸酐乙酰化对氨基苯酚，再用水重结晶。"
+     },
+     "steps": [
+      {
+       "n": 1,
+       "type": {
+        "en": "N-acetylation (amide formation)",
+        "zh": "N-乙酰化（生成酰胺）"
+       },
+       "reactants": [
+        {
+         "name": "4-aminophenol",
+         "smiles": "Nc1ccc(O)cc1"
+        },
+        {
+         "name": "acetic anhydride",
+         "smiles": "CC(=O)OC(C)=O"
+        }
+       ],
+       "product": {
+        "name": "paracetamol (acetaminophen)",
+        "smiles": "CC(=O)Nc1ccc(O)cc1",
+        "role": "product"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "4-aminophenol about 3.0 g; acetic anhydride 4.0 mL, added after the aminophenol and water have been heated for 2 min (adding it first is warned against)",
+         "zh": "对氨基苯酚约 3.0 g；乙酸酐 4.0 mL，须在对氨基苯酚和水先加热 2 分钟之后加入（讲义警告不能先加乙酸酐）"
+        },
+        "solvent": {
+         "en": "water, 10 mL (100 mL round-bottom flask)",
+         "zh": "水 10 mL（100 mL 圆底烧瓶）"
+        },
+        "temperature": {
+         "en": "water bath at about 85 °C; then ice-water bath",
+         "zh": "约 85 °C 水浴；之后冰水浴"
+        },
+        "time": {
+         "en": "2 min heating before adding the anhydride, then 5 min more; 2–3 min cooling at room temperature; 5 min in ice water",
+         "zh": "加酸酐前先加热 2 分钟，加后再加热 5 分钟；室温放凉 2–3 分钟；冰水中 5 分钟"
+        },
+        "workup": {
+         "en": "Suction filtration, rinse with a little cold water. Recrystallisation: 10 mL water per 1 g crude, dissolve on a hot plate, cool undisturbed about 5 min, then 5–10 min in ice water, suction filter, rinse with cold water, 5 min under suction.",
+         "zh": "抽滤，用少量冷水冲洗。重结晶：每 1 g 粗品用 10 mL 水，电炉上加热溶解，静置冷却约 5 分钟，再冰水中 5–10 分钟，抽滤，冷水冲洗，抽吸 5 分钟。"
+        },
+        "yield": {
+         "en": "No yield given; students calculate percent yield. Literature melting point 168–172 °C.",
+         "zh": "讲义不给产率，由学生自己计算。文献熔点 168–172 °C。"
+        }
+       },
+       "notes": {
+        "en": "Handout shows no version date. Acetic anhydride is corrosive; check the SDS.",
+        "zh": "讲义没有标注版本日期。乙酸酐有腐蚀性，使用前请查安全数据表。"
+       }
+      }
+     ],
+     "sources": [
+      {
+       "type": "handout",
+       "cite": "University of Waterloo, Racicot Organic Chemistry Lab, \"Synthesis of Acetaminophen (Tylenol)\" handout (no version date shown); the same procedure is on the Waterloo Open Science web page.",
+       "url": "https://uwaterloo.ca/racicot-organic-chemistry-lab/sites/default/files/uploads/documents/chemlabdays_tylenol.pdf",
+       "retrieved": "2026-12-31",
+       "check": "Read twice through text summaries (PDF and web page agreed on all values). To be spot-checked by the owner."
+      }
+     ]
+    },
+    {
+     "id": "celanese-1985",
+     "kind": "original",
+     "label": {
+      "en": "Industrial-type route via 4-hydroxyacetophenone (Celanese patent, 1985)",
+      "zh": "工业型路线：经 4-羟基苯乙酮（Celanese 专利，1985）"
+     },
+     "summary": {
+      "en": "Three steps from phenol: acetylation to 4-hydroxyacetophenone, oxime formation, Beckmann rearrangement. The three steps are separate patent examples, not one continuous run.",
+      "zh": "从苯酚出发三步：酰化成 4-羟基苯乙酮、成肟、Beckmann 重排。三步取自专利中各自独立的实施例，不是同一次连续操作。"
+     },
+     "steps": [
+      {
+       "n": 1,
+       "type": {
+        "en": "Friedel-Crafts acetylation of phenol (Example 3)",
+        "zh": "苯酚的 Friedel-Crafts 乙酰化（实施例 3）"
+       },
+       "reactants": [
+        {
+         "name": "phenol",
+         "smiles": "Oc1ccccc1"
+        },
+        {
+         "name": "acetic acid",
+         "smiles": "CC(=O)O"
+        }
+       ],
+       "product": {
+        "name": "4-hydroxyacetophenone",
+        "smiles": "CC(=O)c1ccc(O)cc1",
+        "role": "intermediate"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "phenol 9.4 g (0.1 mol); acetic acid 12.0 g (0.2 mol); anhydrous HF 100 g (5 mol)",
+         "zh": "苯酚 9.4 g（0.1 mol）；乙酸 12.0 g（0.2 mol）；无水 HF 100 g（5 mol）"
+        },
+        "solvent": {
+         "en": "anhydrous HF as the medium (300 mL Hastelloy C autoclave)",
+         "zh": "以无水 HF 为介质（300 mL Hastelloy C 高压釜）"
+        },
+        "temperature": {
+         "en": "charged at room temperature, cooled to -20 °C, then heated to 80 °C",
+         "zh": "室温加料，冷到 -20 °C，再升温到 80 °C"
+        },
+        "time": {
+         "en": "1 h at 80 °C",
+         "zh": "80 °C 保持 1 小时"
+        },
+        "workup": {
+         "en": "Cooled to 20 °C, excess HF vented to a KOH scrubber; ethyl acetate added, neutralised with 45% aqueous KOH; organic phase dried over MgSO4 and evaporated.",
+         "zh": "冷到 20 °C，多余的 HF 排入 KOH 吸收装置；加乙酸乙酯，用 45% KOH 水溶液中和；有机相用 MgSO4 干燥后蒸发。"
+        },
+        "yield": {
+         "en": "yellow solid containing 13.1 g (0.096 mol) of 4-hydroxyacetophenone; a percent yield is not stated",
+         "zh": "黄色固体，含 4-羟基苯乙酮 13.1 g（0.096 mol）；专利未写百分产率"
+        }
+       },
+       "notes": {
+        "en": "Anhydrous hydrogen fluoride is extremely hazardous. Shown only as a literature example. The patent also describes a Fries rearrangement of phenyl acetate (Example 1).",
+        "zh": "无水氟化氢极其危险，这里仅作文献例子展示。专利还描述了乙酸苯酯的 Fries 重排（实施例 1）。"
+       }
+      },
+      {
+       "n": 2,
+       "type": {
+        "en": "Oxime formation (Example 4)",
+        "zh": "成肟（实施例 4）"
+       },
+       "reactants": [
+        {
+         "name": "4-hydroxyacetophenone",
+         "smiles": "CC(=O)c1ccc(O)cc1"
+        },
+        {
+         "name": "hydroxylamine (as hydrochloride)",
+         "smiles": "NO"
+        }
+       ],
+       "product": {
+        "name": "4-hydroxyacetophenone oxime",
+        "smiles": "CC(=NO)c1ccc(O)cc1",
+        "role": "intermediate"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "4-hydroxyacetophenone 13.6 g (0.1 mol); hydroxylamine hydrochloride 7.6 g (0.11 mol); 30% ammonium hydroxide 5.0 g",
+         "zh": "4-羟基苯乙酮 13.6 g（0.1 mol）；盐酸羟胺 7.6 g（0.11 mol）；30% 氨水 5.0 g"
+        },
+        "solvent": {
+         "en": "water 10 g and ethanol 40 mL",
+         "zh": "水 10 g，乙醇 40 mL"
+        },
+        "temperature": {
+         "en": "reflux",
+         "zh": "回流"
+        },
+        "time": {
+         "en": "2 h",
+         "zh": "2 小时"
+        },
+        "workup": {
+         "en": "Ethanol removed on a rotary evaporator, leaving a yellow oil; then an extractive work-up (details not read).",
+         "zh": "旋转蒸发除去乙醇，得黄色油状物；之后萃取处理（细节未读）。"
+        },
+        "yield": {
+         "en": "15.1 g of the oxime, stated as 99%",
+         "zh": "肟 15.1 g，专利写 99%"
+        }
+       }
+      },
+      {
+       "n": 3,
+       "type": {
+        "en": "Beckmann rearrangement (Example 9)",
+        "zh": "Beckmann 重排（实施例 9）"
+       },
+       "reactants": [
+        {
+         "name": "4-hydroxyacetophenone oxime",
+         "smiles": "CC(=NO)c1ccc(O)cc1"
+        }
+       ],
+       "product": {
+        "name": "paracetamol (acetaminophen)",
+        "smiles": "CC(=O)Nc1ccc(O)cc1",
+        "role": "product"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "oxime 15 g; thionyl chloride 0.05 mL (catalyst)",
+         "zh": "肟 15 g；氯化亚砜 0.05 mL（催化量）"
+        },
+        "solvent": {
+         "en": "liquid sulfur dioxide, 50 mL (pressure bottle)",
+         "zh": "液态二氧化硫 50 mL（耐压瓶）"
+        },
+        "temperature": {
+         "en": "charged in a CO2/acetone cooling bath, then stirred at room temperature",
+         "zh": "在干冰/丙酮浴中加料，之后室温搅拌"
+        },
+        "time": {
+         "en": "1.5 h",
+         "zh": "1.5 小时"
+        },
+        "workup": {
+         "en": "SO2 vented; crystals washed out with 50 mL warm water; pH adjusted to 6.5 with 30% NH4OH; ice bath, filtered, washed with 10 mL ice water, dried overnight in a vacuum oven at 60 °C.",
+         "zh": "放掉 SO2；用 50 mL 温水洗出晶体；用 30% 氨水调 pH 到 6.5；冰浴，过滤，用 10 mL 冰水洗，60 °C 真空烘箱干燥过夜。"
+        },
+        "yield": {
+         "en": "13.3 g (88.7%) white crystals; melting point 166.5–170 °C",
+         "zh": "白色晶体 13.3 g（88.7%）；熔点 166.5–170 °C"
+        }
+       },
+       "notes": {
+        "en": "Other catalysts in the same patent gave lower yields (about 67–71%). In the literature this route is called the Hoechst-Celanese process; conditions used industrially today may differ from these patent examples.",
+        "zh": "同一专利里其他催化剂的产率较低（约 67–71%）。文献里把这条路线称为 Hoechst-Celanese 法；今天工业上实际使用的条件可能与这些专利实施例不同。"
+       }
+      }
+     ],
+     "sources": [
+      {
+       "type": "patent",
+       "cite": "K. G. Davenport, C. B. Hilton, US Patent 4,524,217, \"Process for producing N-acyl-hydroxy aromatic amines\", Celanese Corp., filed 8 June 1984, published 18 June 1985.",
+       "url": "https://patents.google.com/patent/US4524217",
+       "retrieved": "2026-12-31",
+       "check": "Examples 3, 4 and 9 read twice through text summaries; both passes agreed on all values and no garbled digits were found. A scanned-PDF check was not possible (no text layer). The name \"Hoechst-Celanese process\" comes from the MDPI Reactions 2023 introduction (no conditions taken from it). To be spot-checked by the owner."
+      }
+     ]
+    },
+    {
+     "id": "green-mechano-2024",
+     "kind": "green",
+     "label": {
+      "en": "One-pot mechanochemical route from 4-nitrophenol (2024)",
+      "zh": "4-硝基苯酚一锅机械化学路线（2024）"
+     },
+     "summary": {
+      "en": "One step in a ball mill: hydrogenation of 4-nitrophenol with H2 over Pd/C while acetic anhydride vapour is fed in.",
+      "zh": "球磨机中一步完成：4-硝基苯酚在 Pd/C 上用 H2 加氢，同时通入乙酸酐蒸气乙酰化。"
+     },
+     "steps": [
+      {
+       "n": 1,
+       "type": {
+        "en": "Hydrogenation and N-acetylation in one pot",
+        "zh": "加氢与 N-乙酰化一锅完成"
+       },
+       "reactants": [
+        {
+         "name": "4-nitrophenol",
+         "smiles": "O=[N+]([O-])c1ccc(O)cc1"
+        },
+        {
+         "name": "hydrogen",
+         "smiles": "[H][H]"
+        },
+        {
+         "name": "acetic anhydride",
+         "smiles": "CC(=O)OC(C)=O"
+        }
+       ],
+       "product": {
+        "name": "paracetamol (acetaminophen)",
+        "smiles": "CC(=O)Nc1ccc(O)cc1",
+        "role": "product"
+       },
+       "conditions": {
+        "reagents": {
+         "en": "4-nitrophenol 1 mmol (no mass given); 25 mg of 5 wt% Pd/C; H2 at 60 SCCM (ambient pressure); acetic anhydride vapour from a bubbler, about 2 equiv over 30 min",
+         "zh": "4-硝基苯酚 1 mmol（未给质量）；25 mg 5 wt% Pd/C；H2 60 SCCM（常压）；乙酸酐以蒸气从鼓泡器通入，30 分钟内约 2 当量"
+        },
+        "solvent": {
+         "en": "isopropanol 0.5 mL as a grinding aid",
+         "zh": "异丙醇 0.5 mL，作研磨助剂"
+        },
+        "temperature": {
+         "en": "milling at room temperature; acetic anhydride bubbler at about 140 °C, gas lines 120 °C",
+         "zh": "室温球磨；乙酸酐鼓泡器约 140 °C，气路 120 °C"
+        },
+        "time": {
+         "en": "30 min at 20 Hz (after a 15 min N2 purge)",
+         "zh": "20 Hz，30 分钟（之前先用 N2 吹扫 15 分钟）"
+        },
+        "workup": {
+         "en": "No isolation. The vessel was washed with methanol and the solution analysed by HPLC (C18 column).",
+         "zh": "没有分离产物。用甲醇洗反应釜，溶液用 HPLC（C18 柱）分析。"
+        },
+        "yield": {
+         "en": "97% conversion and 99% selectivity to paracetamol (Results); 96% yield (Conclusions and Table 1). Determined by HPLC, not isolated.",
+         "zh": "转化率 97%，对乙酰氨基酚选择性 99%（正文）；产率 96%（结论和表 1）。均由 HPLC 测定，不是分离产率。"
+        }
+       },
+       "notes": {
+        "en": "Equipment: Retsch MM 400 shaker mill, custom steel vessel with gas ports, one 27 g steel ball. The paper itself is inconsistent on some details: bubbler 139.5 vs 140 °C; vessel 15 vs 25 mL; acetic anhydride 2 vs 2.2 equiv; time 15 vs 30 min in another figure. Values above are those given for the optimised run.",
+        "zh": "设备：Retsch MM 400 振荡球磨机，带气口的定制钢釜，一颗 27 g 钢球。论文自身有几处不一致：鼓泡器 139.5 或 140 °C；釜容积 15 或 25 mL；乙酸酐 2 或 2.2 当量；另一个图里时间为 15 分钟。上面写的是优化实验给出的值。"
+       }
+      }
+     ],
+     "sources": [
+      {
+       "type": "paper",
+       "cite": "J. Park, J. S. Maier, C. Evans, M. Hatzell, S. France, C. Sievers, A. S. Bommarius, Green Chem. 2024, doi:10.1039/d3gc04281b (CC BY-NC 3.0). Volume and pages not found on the page.",
+       "url": "https://pubs.rsc.org/en/content/articlehtml/2024/gc/d3gc04281b",
+       "retrieved": "2026-12-31",
+       "check": "Read twice through text summaries; both passes agreed on yields and conditions (the paper itself has the inconsistencies listed in the step notes). To be spot-checked by the owner."
+      }
+     ]
+    }
+   ],
+   "furtherReading": [
+    {
+     "cite": "Park et al. 2024 and the MDPI Reactions 2023, 4(4), 42 introduction describe the industrial routes (nitration of phenol and reduction; Hoechst-Celanese). Not used for conditions.",
+     "url": "https://mdpi.com/2624-781X/4/4/42"
+    }
+   ]
   }
  ]
 }
