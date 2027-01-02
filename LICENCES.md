@@ -95,6 +95,22 @@
 | IUPAC Digitized pKa Dataset（Zheng、Lafontant-Joseph 等，GitHub IUPAC/Dissociation-Constants，v2.3）及其论文 Zheng 等，RSC Adv. 2026，DOI 10.1039/d6ra02418a | 数据集 CC BY-NC 4.0；RSC Adv. 论文 CC BY-NC 3.0 | 不使用（非商用）。酸碱 pKa 表仍需换成 CC BY / 公共领域来源 |
 | Rojas & Bull，J. Med. Chem. 2023，DOI 10.1021/acs.jmedchem.3c01101（氧杂环丁烷）；Bauer 等，RSC Med. Chem. 2021, 12, 448（小环综述）；Marcantonio 等，Angew. Chem. 2026，DOI 10.1002/anie.202526146（二芳基脯氨醇硅醚） | PMC 页面上未见许可声明 | 许可确认前不使用 |
 
+## 四之二、合成路线与分子简报（2027-01-01 起，均为草稿）
+
+| 来源 | 用途 | 许可或条款 | 状态 |
+|---|---|---|---|
+| US 2,441,498（Löfgren、Lundqvist，1948，Google Patents） | 利多卡因原始路线条件 | 已公开的专利说明书；页面用自己的话重述事实，不复制文字 | 已读（网页文字，有 OCR 错误）；未做法律意见 |
+| US 4,524,217（Davenport、Hilton，1985，Google Patents） | 对乙酰氨基酚工业型路线条件 | 同上 | 已读；三步来自三个独立实例，页面已写明 |
+| Perri 等，RSC Med. Chem. 2026, 17(3), 1474–1482，DOI 10.1039/d5md00922g | 利多卡因绿色路线 | CC BY-NC 3.0（PMC 页面标注） | 限非商业：商用前需再核对；页面只重述事实并署名 |
+| Park 等，Green Chem. 2024，DOI 10.1039/d3gc04281b | 对乙酰氨基酚机械化学路线 | CC BY-NC 3.0 | 同上 |
+| 滑铁卢大学 Racicot 有机化学实验室 Tylenol 讲义 | 对乙酰氨基酚教学路线 | 公开讲义，未找到许可声明 | 只重述条件；商用前需联系学校确认 |
+| 哥本哈根大学化学系利多卡因讲义（2023-11-08 版） | 利多卡因教学路线 | 公开讲义，未找到许可声明 | 2027-01-01 链接已跳转到系首页，原文无法再核对；两个无法确认的细节已删 |
+| INRS FT 6（氢氟酸）；美国 CDC 氟化氢情况说明 | 氟化氢一步的安全备注 | 未逐页核对许可；页面措辞自己写，不复制原文 | 只读到搜索结果里的文字，未读全文 |
+| Brenk 等 ChemMedChem 2008, 3, 435–444；RDKit FilterCatalog（BSD 3 条款，2025.03.3） | 分子简报的 15 条子结构规则 | 模式随 RDKit 分发（BSD）；原因文字为本站自写 | 已在 RDKit 2025.03.3 上核对模式；“酸酐”“二磷酸和三磷酸”两条来自 ZINC 过滤集（经 RDKit），ZINC 的单独条款未查 |
+| ChEMBL 警示集、Kazius 2005、Toxtree、PAINS | 曾考虑用于简报 | ChEMBL 为 CC BY-SA 3.0（要求相同方式共享，与本站“保留所有权利”冲突）；Kazius、Toxtree 许可不明；PAINS 用途不符 | 不使用 |
+
+注意：两篇 CC BY-NC 论文只被用来重述事实条件。如果以后要商业化，这两条路线需要先重新评估或换来源。
+
 ## 五、其他提醒
 - 项目专用邮箱已填入 `NCBI_EMAIL`（property、reaction、design 页）；它会出现在公开网页源码里，不要换成个人邮箱。
 - 以后做后端阶段若用 REINVENT4 等生成模型，需先核对其许可。
