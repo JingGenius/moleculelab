@@ -75,8 +75,8 @@
         }
        },
        "notes": {
-        "en": "Sodium acetate neutralises the acid so the amide precipitates.",
-        "zh": "乙酸钠中和酸，使酰胺沉淀。"
+        "en": "Sodium acetate neutralises the acid so the amide precipitates. Chloroacetyl chloride is corrosive and very toxic by inhalation, and it reacts vigorously with water to give hydrogen chloride gas (NOAA CAMEO Chemicals; NIOSH Pocket Guide). This page gives no handling procedure: read the safety data sheet and your institution's rules first.",
+        "zh": "乙酸钠中和酸，使酰胺沉淀。氯乙酰氯有腐蚀性，吸入毒性很大，遇水剧烈反应放出氯化氢气体（NOAA CAMEO Chemicals；NIOSH 化学危害袖珍指南）。本页不提供操作方法：先读安全数据表和所在单位的规定。"
        }
       },
       {
@@ -127,8 +127,8 @@
         }
        },
        "notes": {
-        "en": "Historical conditions: benzene is no longer used as a solvent because it is carcinogenic.",
-        "zh": "历史条件：苯有致癌性，现在不再作溶剂使用。"
+        "en": "Historical conditions. Benzene is listed as known to be a human carcinogen (US National Toxicology Program, Report on Carcinogens), and long exposure can cause bone marrow cancers including acute myelogenous leukemia (US ATSDR ToxFAQs). This page gives no handling procedure: read the safety data sheet and your institution's rules first.",
+        "zh": "历史条件。苯被美国国家毒理学计划（致癌物报告）列为已知的人类致癌物，长期接触可引起骨髓癌，包括急性髓系白血病（美国 ATSDR ToxFAQs）。本页不提供操作方法：先读安全数据表和所在单位的规定。"
        }
       }
      ],
@@ -139,6 +139,34 @@
        "url": "https://patents.google.com/patent/US2441498A",
        "retrieved": "2026-12-31",
        "check": "Example 1; read twice through text summaries of the scanned patent page (second pass 2026-12-31 agreed on all values; OCR is garbled in places); to be spot-checked against the patent page by the owner."
+      },
+      {
+       "type": "safety",
+       "cite": "NOAA CAMEO Chemicals, Chloroacetyl chloride datasheet (corrosive; very toxic by inhalation; reacts with water to give HCl)",
+       "url": "https://cameochemicals.noaa.gov/chemical/376",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
+      },
+      {
+       "type": "safety",
+       "cite": "US CDC NIOSH Pocket Guide to Chemical Hazards, Chloroacetyl chloride (decomposes in water to chloroacetic acid and hydrogen chloride)",
+       "url": "https://www.cdc.gov/niosh/npg/npgd0120.html",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
+      },
+      {
+       "type": "safety",
+       "cite": "US National Toxicology Program, Report on Carcinogens profile: Benzene (\"known to be a human carcinogen\")",
+       "url": "https://ntp.niehs.nih.gov/ntp/roc/content/profiles/benzene.pdf",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
+      },
+      {
+       "type": "safety",
+       "cite": "US ATSDR, ToxFAQs: Benzene (long exposure can cause bone marrow cancers including acute myelogenous leukemia), October 2024",
+       "url": "https://www.atsdr.cdc.gov/toxfaqs/tfacts3.pdf",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
       }
      ]
     },
@@ -202,8 +230,8 @@
         }
        },
        "notes": {
-        "en": "The paper gives 95% conversion in the text but 100% in Table 1, and its Table 1 footnote says 1 mmol although 0.250 mL of 2,6-dimethylaniline is about 2 mmol. Amounts are therefore shown as equivalents.",
-        "zh": "论文正文写转化率 95%，表 1 写 100%；表 1 脚注写 1 mmol，但 0.250 mL 2,6-二甲基苯胺约为 2 mmol。因此用量以当量表示。"
+        "en": "The paper gives 95% conversion in the text but 100% in Table 1, and its Table 1 footnote says 1 mmol although 0.250 mL of 2,6-dimethylaniline is about 2 mmol. Amounts are therefore shown as equivalents. Chloroacetyl chloride is corrosive and very toxic by inhalation, and it reacts vigorously with water to give hydrogen chloride gas (NOAA CAMEO Chemicals; NIOSH Pocket Guide). This page gives no handling procedure: read the safety data sheet and your institution's rules first.",
+        "zh": "论文正文写转化率 95%，表 1 写 100%；表 1 脚注写 1 mmol，但 0.250 mL 2,6-二甲基苯胺约为 2 mmol。因此用量以当量表示。氯乙酰氯有腐蚀性，吸入毒性很大，遇水剧烈反应放出氯化氢气体（NOAA CAMEO Chemicals；NIOSH 化学危害袖珍指南）。本页不提供操作方法：先读安全数据表和所在单位的规定。"
        }
       },
       {
@@ -266,6 +294,20 @@
        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915308",
        "retrieved": "2026-12-31",
        "check": "Read twice through text summaries of the open full text (PMC). Second pass agreed on yields, temperatures, equivalents and work-up; the paper itself gives conflicting numbers (see notes). To be spot-checked by the owner."
+      },
+      {
+       "type": "safety",
+       "cite": "NOAA CAMEO Chemicals, Chloroacetyl chloride datasheet (corrosive; very toxic by inhalation; reacts with water to give HCl)",
+       "url": "https://cameochemicals.noaa.gov/chemical/376",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
+      },
+      {
+       "type": "safety",
+       "cite": "US CDC NIOSH Pocket Guide to Chemical Hazards, Chloroacetyl chloride (decomposes in water to chloroacetic acid and hydrogen chloride)",
+       "url": "https://www.cdc.gov/niosh/npg/npgd0120.html",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
       }
      ]
     },
@@ -645,8 +687,8 @@
         }
        },
        "notes": {
-        "en": "Other catalysts in the same patent gave lower yields (about 67–71%). In the literature this route is called the Hoechst-Celanese process; conditions used industrially today may differ from these patent examples.",
-        "zh": "同一专利里其他催化剂的产率较低（约 67–71%）。文献里把这条路线称为 Hoechst-Celanese 法；今天工业上实际使用的条件可能与这些专利实施例不同。"
+        "en": "Other catalysts in the same patent gave lower yields (about 67–71%). In the literature this route is called the Hoechst-Celanese process; conditions used industrially today may differ from these patent examples. Liquid sulfur dioxide is a liquefied compressed gas: direct contact with the escaping gas or liquid can cause severe corneal damage and frostbite, and inhalation is the main route of exposure (US ATSDR medical management guidelines); it reacts with water to form sulfurous acid (NIOSH Pocket Guide). This page gives no handling procedure: read the safety data sheet and your institution's rules first.",
+        "zh": "同一专利里其他催化剂的产率较低（约 67–71%）。文献里把这条路线称为 Hoechst-Celanese 法；今天工业上实际使用的条件可能与这些专利实施例不同。液态二氧化硫是液化压缩气体：直接接触逸出的气体或液体可造成严重的角膜损伤和冻伤，吸入是主要的接触途径（美国 ATSDR 医疗处置指南）；遇水生成亚硫酸（NIOSH 化学危害袖珍指南）。本页不提供操作方法：先读安全数据表和所在单位的规定。"
        }
       }
      ],
@@ -671,6 +713,20 @@
        "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/hydrogen-fluoride.html",
        "retrieved": "2027-01-01",
        "check": "Read through a web search result snippet only; the page itself was not opened. Used for the safety note on step 1 only."
+      },
+      {
+       "type": "safety",
+       "cite": "US ATSDR, Medical Management Guidelines for Sulfur Dioxide (skin/eye contact with escaping gas or liquid: corneal damage, frostbite; inhalation is the major route)",
+       "url": "https://atsdr.cdc.gov/mhmi/mmg116.pdf",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
+      },
+      {
+       "type": "safety",
+       "cite": "US CDC NIOSH Pocket Guide to Chemical Hazards, Sulfur dioxide (shipped as a liquefied compressed gas; reacts with water to form sulfurous acid)",
+       "url": "https://www.cdc.gov/niosh/npg/npgd0575.html",
+       "retrieved": "2027-01-02",
+       "check": "Only text shown in a web search result was read; the page itself was not opened. Used for the safety note only."
       }
      ]
     },
